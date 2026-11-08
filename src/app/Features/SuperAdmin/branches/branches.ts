@@ -14,7 +14,7 @@ import {
 
 import { ApiService } from '../../../Core/Services/API Services/api-service';
 import { finalize } from 'rxjs';
-import { AddBranchModel } from '../Super Admin Models/BranchModels/branch-model';
+import { BranchFormModel } from '../Super Admin Models/BranchModels/branch-model';
 import { FormsModule } from '@angular/forms';
 import { FormButton, FormField, forms } from '../../../Shared/components/Forms/forms/forms';
 import { NotificationService } from '../../../Core/Services/Notification Services/notification-service';
@@ -105,12 +105,6 @@ export class Branches implements OnInit, OnDestroy {
 
   }
   ngOnDestroy(): void {
-
-    console.log(
-      '💀 BRANCHES DESTROYED',
-      Date.now()
-    );
-
   }
 
   loadBranches(): void {
@@ -196,16 +190,9 @@ export class Branches implements OnInit, OnDestroy {
   }): void {
     switch (event.action.type) {
 
-      case 'view':
-        this.viewBranch(event.row);
-        break;
 
       case 'edit':
         this.editBranch(event.row);
-        break;
-
-      case 'delete':
-        this.deleteBranch(event.row);
         break;
 
     }
@@ -213,108 +200,197 @@ export class Branches implements OnInit, OnDestroy {
   }
 
 
-  private viewBranch(row: any): void {
-
-  }
-
-  private editBranch(row: any): void {
-
-  }
-  private deleteBranch(row: any): void {
-
-
-  }
 
 
 
 
-
-
-
-  showAddBranchForm = false;
-
-  openAddBranchForm(): void {
-    this.showAddBranchForm = true;
-  }
-
-  cancelAddBranch(): void {
-    this.showAddBranchForm = false;
-  }
   // Add Branches
-  branchModel: AddBranchModel = {
+  branchModel: BranchFormModel = {
+    branchID: null,
     branchName: '',
     location: '',
     isActive: true
   };
+
+  showAddBranchForm = false;
   saving = false;
 
-  addBranch(model: AddBranchModel): void {
+  // ADD MODE
+  openAddBranchForm(): void {
 
-    const payload: AddBranchModel = {
-
-      branchName: model.branchName.trim(),
-
-      location: model.location.trim(),
-
-      isActive: model.isActive
-
+    this.branchModel = {
+      branchID: null,
+      branchName: '',
+      location: '',
+      isActive: true
     };
 
-    this.saving = false;
+    this.formFields = [
+      {
+        key: 'branchName',
+        label: 'Branch Name',
+        type: 'text',
+        placeholder: 'Enter branch name',
+        required: true
+      },
+      {
+        key: 'location',
+        label: 'Location',
+        type: 'text',
+        placeholder: 'Enter location',
+        required: true
+      },
+      {
+        key: 'isActive',
+        label: 'Status',
+        type: 'checkbox',
+        placeholder: 'Active'
+      }
+    ];
 
-    // Hide form
-    this.showAddBranchForm = false;
+    this.formButtons = [
+      {
+        label: 'Cancel',
+        type: 'reset',
+        style: 'secondary'
+      },
+      {
+        label: 'Add Branch',
+        type: 'submit',
+        style: 'primary'
+      }
+    ];
+
+    this.showAddBranchForm = true;
+  }
 
 
-    this.apiService
-      .post<any>(
-        'SuperAdminSetup/AddBranch',
+  // EDIT MODE
+ editBranch(row: any): void {
+
+  this.branchModel = {
+    branchID: Number(row.branchId),
+    branchName: row.branchName,
+    location: row.location,
+    isActive: row.isActive
+  };
+
+  this.formFields = [
+    {
+      key: 'branchName',
+      label: 'Branch Name',
+      type: 'text',
+      placeholder: 'Enter branch name',
+      required: true
+    },
+    {
+      key: 'location',
+      label: 'Location',
+      type: 'text',
+      placeholder: 'Enter location',
+      required: true
+    },
+    {
+      key: 'isActive',
+      label: 'Status',
+      type: 'checkbox',
+      placeholder: 'IsActive'
+    }
+  ];
+
+  this.formButtons = [
+    {
+      label: 'Cancel',
+      type: 'reset',
+      style: 'secondary'
+    },
+    {
+      label: 'Update Branch',
+      type: 'submit',
+      style: 'primary'
+    }
+  ];
+
+  this.showAddBranchForm = true;
+}
+
+
+
+
+saveBranch(model: BranchFormModel): void {
+
+  const branchID = this.branchModel.branchID;
+
+  const isUpdate = branchID !== null && branchID > 0;
+  const payload = isUpdate
+    ? {
+        branchID: branchID,
+        branchName: model.branchName.trim(),
+        branchAddress: model.location.trim(),
+        isActive: model.isActive
+      }
+    : {
+        branchName: model.branchName.trim(),
+        location: model.location.trim(),
+        isActive: model.isActive
+      };
+
+  this.saving = true;
+
+  const request$ = isUpdate
+    ? this.apiService.put<any>(
+        'SuperAdminSetup/UpdateBranch',
         payload
       )
-      .pipe(
+    : this.apiService.post<any>(
+        'SuperAdminSetup/AddBranch',
+        payload
+      );
 
-        finalize(() => {
+  request$
+    .pipe(
+      finalize(() => {
+        this.saving = false;
+        this.cdr.detectChanges();
+      })
+    )
+    .subscribe({
 
-          this.saving = false;
-          this.cdr.detectChanges();
+      next: (response) => {
 
-        })
+        if (response?.success === true) {
 
-      )
-      .subscribe({
+          this.notification.success(response.message);
 
-        next: (response) => {
+          this.cancelAddBranch();
 
-          if (response?.success) {
-
-            this.notification.success(
-              response?.message ??
-              'Branch added successfully.'
-            );
-
-            this.branchModel = {
-
-              branchName: '',
-              location: '',
-              isActive: true
-
-            };
-
-            this.loadBranches();
-
-          }
-
-        },
-
-        error: (error) => {
-
-          console.error(
-            '❌ ADD BRANCH ERROR:',
-            error
-          );
-
+          this.loadBranches();
         }
-      });
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          isUpdate ? 'UPDATE BRANCH ERROR:' : 'ADD BRANCH ERROR:',
+          error
+        );
+
+      }
+
+    });
+}
+
+  cancelAddBranch(): void {
+
+    this.showAddBranchForm = false;
+
+    this.branchModel = {
+      branchID: null,
+      branchName: '',
+      location: '',
+      isActive: true
+    };
 
   }
 

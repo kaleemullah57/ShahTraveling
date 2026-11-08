@@ -37,16 +37,12 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
         case 401:
 
-          console.log(
-            'AUTH: Token expired or unauthorized. Redirecting to home.'
-          );
+          if (req.url.toLowerCase().includes('/auth/login')) {
+            return throwError(() => error);
+          }
 
-          // Remove expired token
           localStorage.removeItem('token');
-
-          // Redirect directly to home
-          router.navigate(['/']);
-
+          router.navigate(['/login']);
           break;
 
         case 403:
@@ -65,11 +61,20 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
           notification.warning(message);
           break;
 
+        case 429:
+          notification.warning(
+            error.error?.message ||
+            'Too many login attempts. Please wait one minute and try again.'
+          );
+          break;
+
         case 500:
           notification.error(
             'Internal server error. Please try again later.'
           );
           break;
+
+
 
         default:
           notification.error(message);

@@ -134,6 +134,10 @@ export class RegisterUsers implements OnInit {
       userTypeId: 0
     };
 
+    console.log('1. Immediately after reset:', {
+      ...this.userModel
+    });
+
     // Clear old dropdown data
     this.branchOptions = [];
     this.userTypeOptions = [];
@@ -144,6 +148,11 @@ export class RegisterUsers implements OnInit {
 
     // Show form
     this.showUserForm = true;
+    setTimeout(() => {
+      console.log('2. After form rendering:', {
+        ...this.userModel
+      });
+    }, 500);
 
     // Load dropdowns
     this.loadBranches();
@@ -191,12 +200,6 @@ export class RegisterUsers implements OnInit {
         },
 
         error: (error) => {
-
-          console.log(
-            'LOAD BRANCHES ERROR:',
-            error
-          );
-
           this.branchOptions = [];
 
           this.updateBranchDropdown();
@@ -270,12 +273,6 @@ export class RegisterUsers implements OnInit {
         },
 
         error: (error) => {
-
-          console.log(
-            'LOAD USER TYPES ERROR:',
-            error
-          );
-
           this.userTypeOptions = [];
 
           this.updateUserTypeDropdown();
@@ -362,20 +359,15 @@ export class RegisterUsers implements OnInit {
 
     const request: RegisterUserRequest = {
 
-      userName:
-        model.userName?.trim() ?? '',
+      userName: model.userName?.trim() ?? '',
 
-      email:
-        model.email?.trim() ?? '',
+      email: model.email?.trim() ?? '',
 
-      password:
-        model.password ?? '',
+      password: model.password ?? '',
 
-      branchId:
-        Number(model.branchId),
+      branchId: Number(model.branchId),
 
-      userTypeId:
-        Number(model.userTypeId)
+      userTypeId: Number(model.userTypeId)
 
     };
 
@@ -409,13 +401,13 @@ export class RegisterUsers implements OnInit {
       return;
     }
 
-if (request.userTypeId === 2 && (!request.branchId || request.branchId <= 0)) {
-  this.notificationService.error(
-    'Please select a branch.'
-  );
+    if (request.userTypeId === 2 && (!request.branchId || request.branchId <= 0)) {
+      this.notificationService.error(
+        'Please select a branch.'
+      );
 
-  return;
-}
+      return;
+    }
 
     if (
       request.userTypeId !== 2 &&
@@ -484,12 +476,6 @@ if (request.userTypeId === 2 && (!request.branchId || request.branchId <= 0)) {
         },
 
         error: (error) => {
-
-          console.log(
-            'REGISTER USER ERROR:',
-            error
-          );
-
           this.notificationService.error(
             error?.error?.message ||
             'Unable to create user.'
@@ -651,12 +637,6 @@ if (request.userTypeId === 2 && (!request.branchId || request.branchId <= 0)) {
         },
 
         error: (error) => {
-
-          console.log(
-            'GET USERS ERROR:',
-            error
-          );
-
           this.users = [];
 
           this.totalRecords = 0;

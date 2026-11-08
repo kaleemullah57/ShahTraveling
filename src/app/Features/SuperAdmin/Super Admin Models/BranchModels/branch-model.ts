@@ -10,8 +10,10 @@ export interface BranchModel {
 
 
 // Add Branch Models
-export interface AddBranchModel {
+export interface BranchFormModel {
+  branchID: number | null;
   branchName: string;
   location: string;
   isActive: boolean;
 }
+

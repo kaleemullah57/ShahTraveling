@@ -2,172 +2,140 @@
      GLOBAL FORM MODAL
      ======================================================= -->
 
-<div
-  class="global-form-overlay"
-  [class.embedded]="embedded"
->
-  <div
-    class="global-form-modal"
-    [class.embedded-modal]="embedded"
-    (click)="$event.stopPropagation()"
-  >
+<div class="global-form-overlay" [class.embedded]="embedded">
+  <div class="global-form-modal" [class.embedded-modal]="embedded" (click)="$event.stopPropagation()">
 
     <div class="global-form">
 
       @if (title) {
-        <div class="form-header">
-          <h2>{{ title }}</h2>
-        </div>
+      <div class="form-header">
+        <h2>{{ title }}</h2>
+      </div>
       }
 
-      <form (ngSubmit)="onSubmit()" novalidate>
+      <form autocomplete="off" (ngSubmit)="onSubmit()" novalidate>
 
         <div class="form-grid">
 
           @for (field of fields; track field.key) {
 
-            <div class="form-group">
+          <div class="form-group">
 
-              <label [for]="'field-' + field.key">
-                {{ field.label }}
+            <label [for]="'field-' + field.key">
+              {{ field.label }}
 
-                @if (field.required) {
-                  <span class="required">*</span>
-                }
-              </label>
-
-              @if (
-                field.type === 'text' ||
-                field.type === 'number' ||
-                field.type === 'email' ||
-                field.type === 'password' ||
-                field.type === 'date' ||
-                field.type === 'datetime-local'
-              ) {
-
-                <input
-                  [id]="'field-' + field.key"
-                  [type]="field.type"
-                  [value]="getValue(field.key) ?? ''"
-                  [placeholder]="field.placeholder || ''"
-                  [disabled]="isFieldDisabled(field)"
-                  [required]="field.required || false"
-                  (input)="
-                    setValue(
-                      field.key,
-                      convertValue(
-                        field.type,
-                        $any($event.target).value
-                      )
-                    )
-                  "
-                />
-
+              @if (field.required) {
+              <span class="required">*</span>
               }
+            </label>
 
-              @else if (field.type === 'textarea') {
+            @if (
+            field.type === 'text' ||
+            field.type === 'number' ||
+            field.type === 'email' ||
+            field.type === 'password' ||
+            field.type === 'date' ||
+            field.type === 'datetime-local'
+            ) {
 
-                <textarea
-                  [id]="'field-' + field.key"
-                  [placeholder]="field.placeholder || ''"
-                  [disabled]="isFieldDisabled(field)"
-                  [required]="field.required || false"
-                  (input)="
+            <input [id]="'field-' + field.key" [type]="field.type" [value]="getValue(field.key) ?? ''"
+              [placeholder]="field.placeholder || ''" [disabled]="isFieldDisabled(field)"
+              [required]="field.required || false" [attr.name]="'global_' + field.key" [attr.autocomplete]="
+    field.type === 'password'
+      ? 'new-password'
+      : field.type === 'email'
+        ? 'off'
+        : 'off'
+  " (input)="
+    setValue(
+      field.key,
+      convertValue(
+        field.type,
+        $any($event.target).value
+      )
+    )
+  " />
+
+            }
+
+            @else if (field.type === 'textarea') {
+
+            <textarea [id]="'field-' + field.key" [placeholder]="field.placeholder || ''"
+              [disabled]="isFieldDisabled(field)" [required]="field.required || false" (input)="
                     setValue(
                       field.key,
                       $any($event.target).value
                     )
-                  "
-                >{{ getValue(field.key) }}</textarea>
+                  ">{{ getValue(field.key) }}</textarea>
 
-              }
+            }
 
-              @else if (field.type === 'select') {
+            @else if (field.type === 'select') {
 
-                <select
-                  [id]="'field-' + field.key"
-                  [value]="getValue(field.key)"
-                  [disabled]="isFieldDisabled(field)"
-                  [required]="field.required || false"
-                  (change)="
+            <select [id]="'field-' + field.key" [value]="getValue(field.key)" [disabled]="isFieldDisabled(field)"
+              [required]="field.required || false" (change)="
                     onSelectChange(
                       field.key,
                       $any($event.target).value
                     )
-                  "
-                >
+                  ">
 
-                  <option value="">
-                    Select {{ field.label }}
-                  </option>
+              <option value="">
+                Select {{ field.label }}
+              </option>
 
-                  @for (
-                    option of field.options ?? [];
-                    track option.value
-                  ) {
+              @for (
+              option of field.options ?? [];
+              track option.value
+              ) {
 
-                    <option
-                      [value]="option.value"
-                      [selected]="
+              <option [value]="option.value" [selected]="
                         isOptionSelected(
                           field.key,
                           option.value
                         )
-                      "
-                    >
-                      {{ option.label }}
-                    </option>
-
-                  }
-
-                </select>
+                      ">
+                {{ option.label }}
+              </option>
 
               }
 
-              @else if (field.type === 'checkbox') {
+            </select>
 
-                <label class="checkbox-wrapper">
+            }
 
-                  <input
-                    type="checkbox"
-                    [checked]="!!getValue(field.key)"
-                    [disabled]="isFieldDisabled(field)"
-                    (change)="
+            @else if (field.type === 'checkbox') {
+
+            <label class="checkbox-wrapper">
+
+              <input type="checkbox" [checked]="!!getValue(field.key)" [disabled]="isFieldDisabled(field)" (change)="
                       setValue(
                         field.key,
                         $any($event.target).checked
                       )
-                    "
-                  />
+                    " />
 
-                  <span>
-                    {{ field.placeholder || field.label }}
-                  </span>
+              <span>
+                {{ field.placeholder || field.label }}
+              </span>
 
-                </label>
+            </label>
 
-              }
+            }
 
-              @else if (field.type === 'file') {
+            @else if (field.type === 'file') {
 
-                <input
-                  [id]="'field-' + field.key"
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  [disabled]="isFieldDisabled(field)"
-                  [required]="field.required || false"
-                  (change)="
+            <input [id]="'field-' + field.key" type="file" multiple accept="image/*" [disabled]="isFieldDisabled(field)"
+              [required]="field.required || false" (change)="
                     onFileChange(
                       $event,
                       field.key
                     )
-                  "
-                />
+                  " />
 
-              }
+            }
 
-            </div>
+          </div>
 
           }
 
@@ -185,18 +153,12 @@
 
           @for (button of buttons; track button.label) {
 
-            <app-button
-              [label]="button.label"
-              [type]="button.type || 'button'"
-              [variant]="button.style || 'primary'"
-              [disabled]="isButtonDisabled(button)"
-              [loading]="
+          <app-button [label]="button.label" [type]="button.type || 'button'" [variant]="button.style || 'primary'"
+            [disabled]="isButtonDisabled(button)" [loading]="
                 button.loading ||
                 (loading && button.type === 'submit')
-              "
-              (click)="onButtonClick(button)"
-            >
-            </app-button>
+              " (click)="onButtonClick(button)">
+          </app-button>
 
           }
 

@@ -19,27 +19,36 @@
   </div>
 
 
-  <app-data-table [data]="branches" [columns]="columns" [actions]="actions" [loading]="loading"
-    [pageNumber]="pageNumber" [pageSize]="pageSize" [totalRecords]="totalRecords" [showSearch]="true"
-    (searchChange)="onSearch($event)" (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
-
-  </app-data-table>
+  <app-data-table
+  [data]="branches"
+  [columns]="columns"
+  [actions]="actions"
+  [loading]="loading"
+  [pageNumber]="pageNumber"
+  [pageSize]="pageSize"
+  [totalRecords]="totalRecords"
+  [showSearch]="true"
+  (searchChange)="onSearch($event)"
+  (pageChange)="onPageChange($event)"
+  (pageSizeChange)="onPageSizeChange($event)"
+  (actionClick)="onAction($event)">
+</app-data-table>
 
   }
 
 
   @if (showAddBranchForm) {
 
-    <app-global-form
-    [title]="'Add Branch'"
+  <app-global-form
+    [title]="branchModel.branchID ? 'Update Branch' : 'Add Branch'"
     [model]="branchModel"
     [fields]="formFields"
     [buttons]="formButtons"
     [loading]="saving"
-    (submitForm)="addBranch($event)"
+    (submitForm)="saveBranch($event)"
     (cancelForm)="cancelAddBranch()">
   </app-global-form>
 
-  }
+}
 
 </div>

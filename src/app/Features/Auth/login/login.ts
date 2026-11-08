@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -10,6 +10,7 @@ import {
 } from '@angular/router';
 
 import { AuthService } from '../../../Core/Services/auth.service/auth.service';
+import { NotificationService } from '../../../Core/Services/Notification Services/notification-service';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,9 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly notification = inject(NotificationService);
   private readonly authService = inject(AuthService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   loading = false;
   errorMessage = '';
@@ -76,70 +79,23 @@ export class Login {
       .subscribe({
 
         next: (response) => {
-
-          console.log(
-            'LOGIN RESPONSE:',
-            response
-          );
-
           this.loading = false;
 
 
           if (response.statusCode === 200) {
-
-            console.log(
-              'LOGIN SUCCESS'
-            );
-
-
             this.authService.saveLogin(
               response.data
             );
-
-
-            console.log(
-              'TOKEN:',
-              this.authService.getToken()
-            );
-
-            console.log(
-              'IS LOGGED IN:',
-              this.authService.isLoggedIn()
-            );
-
-            console.log(
-              'USER TYPE:',
-              response.data.userTypeId
-            );
-
-
             const returnUrl =
               this.route.snapshot
                 .queryParamMap
                 .get('returnUrl');
 
-
-            console.log(
-              'RETURN URL:',
-              returnUrl
-            );
-
-
             if (returnUrl) {
-
-              console.log(
-                'NAVIGATING TO:',
-                returnUrl
-              );
 
               this.router
                 .navigateByUrl(returnUrl)
                 .then(success => {
-
-                  console.log(
-                    'NAVIGATION RESULT:',
-                    success
-                  );
 
                 })
                 .catch(error => {
@@ -163,29 +119,34 @@ export class Login {
           }
           else {
 
-            this.errorMessage =
-              response.message ||
-              'Login failed.';
+            this.loading = false;
 
+            this.errorMessage =
+              response.message || 'Login failed.';
+
+            this.notification.error(this.errorMessage);
+
+            this.loginForm.enable();
           }
 
         },
 
 
         error: (error) => {
+  this.loading = false;
 
-          console.error(
-            'LOGIN API ERROR:',
-            error
-          );
+  const message =
+    error?.error?.message ||
+    error?.error?.Message ||
+    'Email or Password Incorrect';
 
-          this.loading = false;
+  this.errorMessage = message;
 
-          this.errorMessage =
-            error?.error?.message ||
-            'Invalid email or password.';
+  this.notification.error(message);
 
-        }
+  this.loginForm.enable();
+  this.cdr.detectChanges();
+}
 
       });
   }
@@ -194,13 +155,6 @@ export class Login {
   private redirectUser(
     userTypeId: number
   ): void {
-
-    console.log(
-      'REDIRECT USER TYPE:',
-      userTypeId
-    );
-
-
     switch (Number(userTypeId)) {
 
       case 1:
@@ -221,16 +175,16 @@ export class Login {
         break;
 
 
-       case 3:
-      this.router.navigateByUrl('/SharedTickets');
-      break;
+      case 3:
+        this.router.navigateByUrl('/SharedTickets');
+        break;
 
-    default:
-      this.errorMessage = 'Invalid user type.';
-      this.authService.logout();
-      this.router.navigateByUrl('/login');
-      break;
-  }
+      default:
+        this.errorMessage = 'Invalid user type.';
+        this.authService.logout();
+        this.router.navigateByUrl('/login');
+        break;
+    }
 
   }
 
