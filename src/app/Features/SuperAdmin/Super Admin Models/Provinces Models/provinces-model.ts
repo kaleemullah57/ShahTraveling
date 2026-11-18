@@ -42,3 +42,15 @@ export interface AddProvinceResponse {
   message: string;
   data?: any;
 }
+
+
+
+
+
+// Update Provinces
+export interface UpdateProvinceModel {
+  provinceId: number;
+  provinceName: string;
+  countryId: number;
+  isActive: boolean;
+}

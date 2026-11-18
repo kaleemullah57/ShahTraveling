@@ -1,6 +1,6 @@
 import { Injectable, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AddProvinceRequest, AddProvinceResponse, ProvinceResponse } from '../../Super Admin Models/Provinces Models/provinces-model';
+import { AddProvinceRequest, AddProvinceResponse, ProvinceResponse, UpdateProvinceModel } from '../../Super Admin Models/Provinces Models/provinces-model';
 import { ApiService } from '../../../../Core/Services/API Services/api-service';
 
 @Injectable({
@@ -47,6 +47,17 @@ export class ProvincesService {
 
         return this.apiService.post<AddProvinceResponse>(
             'SuperAdminSetup/AddProvince',
+            model
+        );
+    }
+
+
+
+
+    // 
+    updateProvince(model: UpdateProvinceModel): Observable<any> {
+        return this.apiService.put(
+            `SuperAdminSetup/UpdateProvince`,
             model
         );
     }

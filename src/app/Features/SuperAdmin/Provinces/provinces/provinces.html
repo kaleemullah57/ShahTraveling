@@ -21,17 +21,27 @@
     </div>
 
 
-    <app-data-table [data]="provinces" [columns]="columns" [loading]="loading" [pageNumber]="pageNumber"
-        [pageSize]="pageSize" [totalRecords]="totalCount" [showSearch]="true" (searchChange)="onSearch($event)"
-        (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
-    </app-data-table>
+    <app-data-table
+    [data]="provinces"
+    [columns]="columns"
+    [actions]="actions"
+    [loading]="loading"
+    [pageNumber]="pageNumber"
+    [pageSize]="pageSize"
+    [totalRecords]="totalCount"
+    [showSearch]="true"
+    (searchChange)="onSearch($event)"
+    (pageChange)="onPageChange($event)"
+    (pageSizeChange)="onPageSizeChange($event)"
+    (actionClick)="onTableAction($event)">
+</app-data-table>
 
     }
 
 
     @if (showProvinceForm) {
 
-    <app-global-form [title]="'Add Province'" [model]="provinceModel" [fields]="formFields" [buttons]="formButtons"
+    <app-global-form [title]="isUpdate ? 'Update Province' : 'Add Province'" [model]="provinceModel" [fields]="formFields" [buttons]="formButtons"
         [loading]="saving" (submitForm)="addProvince($event)" (cancelForm)="closeProvinceForm()">
 
     </app-global-form>

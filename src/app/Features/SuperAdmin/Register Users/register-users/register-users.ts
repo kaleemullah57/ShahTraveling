@@ -401,6 +401,15 @@ export class RegisterUsers implements OnInit {
       return;
     }
 
+    if (!request.branchId) {
+
+      this.notificationService.error(
+        'Branch is required.'
+      );
+
+      return;
+    }
+
     if (request.userTypeId === 2 && (!request.branchId || request.branchId <= 0)) {
       this.notificationService.error(
         'Please select a branch.'

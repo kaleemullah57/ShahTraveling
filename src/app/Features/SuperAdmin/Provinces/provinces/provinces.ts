@@ -5,11 +5,11 @@ import { NotificationService } from '../../../../Core/Services/Notification Serv
 import { ProvincesService } from '../../Super Admin Services/provinces services/provinces-service';
 import { FormsModule } from "@angular/forms";
 import { Button } from "../../../../Shared/components/button/button";
-import { DataTable, TableColumn } from "../../../../Shared/components/DataTables/data-table/data-table";
+import { DataTable, TableAction, TableColumn } from "../../../../Shared/components/DataTables/data-table/data-table";
 import { DropdownItem, GlobalDropdownService } from '../../../../Core/Services/Dropdown Services/global-dropdown-service';
 @Component({
   selector: 'app-provinces',
-  imports: [FormsModule, forms, DataTable, Button],
+  imports: [FormsModule, DataTable, Button, forms],
   templateUrl: './provinces.html',
   styleUrl: './provinces.scss',
 })
@@ -256,6 +256,14 @@ export class Provinces implements OnInit {
     }
   ];
 
+  actions: TableAction[] = [
+  {
+    type: 'edit',
+    label: 'Edit',
+    icon: 'fa fa-pencil'
+  }
+];
+
   formButtons: FormButton[] = [
     {
       label: 'Cancel',
@@ -268,6 +276,20 @@ export class Provinces implements OnInit {
       style: 'primary'
     }
   ];
+  updateFormButton(): void {
+    this.formButtons = [
+      {
+        label: 'Cancel',
+        type: 'reset',
+        style: 'secondary'
+      },
+      {
+        label: this.isUpdate ? 'Update Province' : 'Add Province',
+        type: 'submit',
+        style: 'primary'
+      }
+    ];
+  }
 
   columns: TableColumn[] = [
     {
@@ -287,124 +309,163 @@ export class Provinces implements OnInit {
 
 
   provinceModel = {
-
+    provinceId: 0,
     provinceName: '',
     countryId: 0,
     isActive: true
 
   };
+  isUpdate = false;
+
+
+openProvinceForm(): void {
+
+  this.isUpdate = false;
+
+  this.provinceModel = {
+    provinceId: 0,
+    provinceName: '',
+    countryId: 0,
+    isActive: true
+  };
+
+  this.showProvinceForm = true;
+
+  this.updateFormButton();
+
+  this.loadCountries();
+
+  this.cdr.detectChanges();
+}
+
+closeProvinceForm(): void {
+
+  this.showProvinceForm = false;
+
+  this.isUpdate = false;
+
+  this.cdr.detectChanges();
+}
 
 
 
-  openProvinceForm(): void {
+addProvince(model: any): void {
 
-    this.provinceModel = {
-      provinceName: '',
-      countryId: 0,
-      isActive: true
-    };
+  const request = {
+    provinceId: this.isUpdate ? this.provinceModel.provinceId : 0,
+    provinceName: model.provinceName?.trim(),
+    countryId: Number(model.countryId),
+    isActive: model.isActive ?? true
+  };
 
-    // First open the form
-    this.showProvinceForm = true;
-
-    // Then load countries
-    this.loadCountries();
-
-    this.cdr.detectChanges();
+  if (!request.provinceName) {
+    this.notificationService.error('Province name is required.');
+    return;
   }
 
-  closeProvinceForm(): void {
-
-    this.showProvinceForm = false;
-
-    this.cdr.detectChanges();
-
+  if (!request.countryId || request.countryId <= 0) {
+    this.notificationService.error('Please select a country.');
+    return;
   }
 
+  this.saving = true;
 
-  addProvince(model: any): void {
-    const request = {
-      provinceName: model.provinceName?.trim(),
-      countryId: Number(model.countryId),
-      isActive: model.isActive ?? true
-    };
+  const isUpdate = this.isUpdate;
 
+  const apiRequest = isUpdate
+    ? this.provincesService.updateProvince(request)
+    : this.provincesService.addProvince(request);
 
-    if (!request.provinceName) {
+  apiRequest.subscribe({
+
+    next: (response: AddProvinceResponse) => {
+
+      if (response.success === true) {
+
+        this.notificationService.success(
+          response.message ||
+          (isUpdate
+            ? 'Province updated successfully.'
+            : 'Province added successfully.')
+        );
+
+        this.showProvinceForm = false;
+
+        this.isUpdate = false;
+
+        this.provinceModel = {
+          provinceId: 0,
+          provinceName: '',
+          countryId: 0,
+          isActive: true
+        };
+
+        this.getProvinces();
+
+      } else {
+
+        this.notificationService.error(
+          response.message ||
+          'Unable to save province.'
+        );
+      }
+
+      this.saving = false;
+
+      this.cdr.detectChanges();
+    },
+
+    error: (error) => {
+
+      console.error('❌ SAVE PROVINCE API ERROR:', error);
+
       this.notificationService.error(
-        'Province name is required.'
+        error?.error?.message ||
+        'Something went wrong while saving province.'
       );
-      return;
+
+      this.saving = false;
+
+      this.cdr.detectChanges();
     }
+  });
+}
 
-    if (!request.countryId || request.countryId <= 0) {
-      this.notificationService.error(
-        'Please select a country.'
-      );
-      return;
-    }
 
-    this.saving = true;
 
-    this.provincesService
-      .addProvince(request)
-      .subscribe({
-        next: (response: AddProvinceResponse) => {
-          if (response.success === true) {
 
-            this.notificationService.success(
-              response.message ||
-              'Province added successfully.'
-            );
 
-            // Close form
-            this.showProvinceForm = false;
 
-            // Reset form
-            this.provinceModel = {
-              provinceName: '',
-              countryId: 0,
-              isActive: true
-            };
+  // Update Provinces
+  editProvince(province: Province): void {
 
-            // Refresh table
-            this.getProvinces();
+  this.isUpdate = true;
 
-          } else {
+  this.provinceModel = {
+    provinceId: province.provinceId,
+    provinceName: province.provinceName,
+    countryId: province.countryId,
+    isActive: province.isActive
+  };
 
-            this.notificationService.error(
-              response.message ||
-              'Unable to add province.'
-            );
-          }
+  this.showProvinceForm = true;
 
-          this.saving = false;
+  this.loadCountries();
 
-          this.cdr.detectChanges();
-        },
+  this.updateFormButton();
 
-        error: (error) => {
+  this.cdr.detectChanges();
+}
 
-          console.error(
-            '❌ ADD PROVINCE API ERROR:',
-            error
-          );
 
-          const message =
-            error?.error?.message ||
-            'Something went wrong while adding province.';
+onTableAction(event: { action: TableAction; row: Province }): void {
 
-          this.notificationService.error(message);
-
-          this.saving = false;
-
-          this.cdr.detectChanges();
-        }
-
-      });
+  switch (event.action.type) {
+    case 'edit':
+      this.editProvince(event.row);
+      break;
   }
-
-
+}
   onFieldChange(event: {
     key: string;
     value: any;
