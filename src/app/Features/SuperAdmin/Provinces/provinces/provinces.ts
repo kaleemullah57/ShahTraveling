@@ -299,6 +299,12 @@ export class Provinces implements OnInit {
       sortable: true
     },
     {
+      key: 'countryName',
+      label: 'Country Name',
+      type: 'text',
+      sortable: true
+    },
+    {
       key: 'isActive',
       label: 'Status',
       type: 'status',
