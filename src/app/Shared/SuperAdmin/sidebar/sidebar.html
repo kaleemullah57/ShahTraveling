@@ -54,7 +54,7 @@
     </div>
 
 
-    <button type="button"  class="navigation-group" [class.expanded]="managementOpen" (click)="toggleManagement()"
+    <button type="button" class="navigation-group" [class.expanded]="managementOpen" (click)="toggleManagement()"
       title="Management">
 
       <span class="navigation-group-left">
@@ -80,7 +80,7 @@
       <a routerLink="/SuperAdminDashboard/registerUsers" routerLinkActive="active" class="navigation-subitem"
         title="Register Users" (click)="closeOnNavigation()">
 
-       <i class="fa fa-users"></i>
+        <i class="fa fa-users"></i>
 
         <span>
           Register Users
@@ -91,7 +91,7 @@
       <a routerLink="/SuperAdminDashboard/branches" routerLinkActive="active" class="navigation-subitem"
         title="Branches" (click)="closeOnNavigation()">
 
-      <i class="fa fa-building"></i>
+        <i class="fa fa-building"></i>
 
         <span>
           Branches
@@ -99,7 +99,7 @@
 
       </a>
 
-  
+
 
 
 
@@ -155,15 +155,17 @@
 
         <!-- CITIES -->
 
-        <a routerLink="/SuperAdminDashboard/Cities" routerLinkActive="active" class="navigation-subitem" title="Cities"
+        <!-- CITIES -->
+        <a
+          routerLink="/SuperAdminDashboard/city"
+          routerLinkActive="active"
+          class="navigation-subitem"
+          title="Cities"
           (click)="closeOnNavigation()">
 
           <i class="fa fa-map-marker"></i>
 
-          <span>
-            Cities
-          </span>
-
+          <span>Cities</span>
         </a>
 
       </div>
@@ -285,7 +287,7 @@
       </a>
 
 
-       <a routerLink="/SuperAdminDashboard/flight-types" routerLinkActive="active" class="navigation-subitem"
+      <a routerLink="/SuperAdminDashboard/flight-types" routerLinkActive="active" class="navigation-subitem"
         title="Services" (click)="closeOnNavigation()">
 
         <i class="fa fa-cogs"></i>

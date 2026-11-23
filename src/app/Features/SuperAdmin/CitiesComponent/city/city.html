@@ -1,0 +1,39 @@
+<div class="cities-page">
+
+  <div class="cities-header">
+    <div>
+      <h2>Cities Management</h2>
+      <p>Manage cities in your travel agency</p>
+    </div>
+
+    <button class="add-city-btn" (click)="openAddCity()">
+      <i class="bi bi-plus-lg"></i>
+      Add City
+    </button>
+  </div>
+
+  <!-- Add City Form -->
+  <div class="add-city-form" *ngIf="showAddForm">
+
+    <app-global-form title="Add City" [fields]="formFields" [buttons]="formButtons" [model]="formModel"
+      [loading]="isLoading" (submitForm)="onFormSubmit($event)" (cancelForm)="onFormCancel()"
+      (fieldChange)="onFieldChange($event)">
+    </app-global-form>
+
+  </div>
+
+  <!-- Cities Table -->
+  <div class="cities-table-card">
+
+    <div *ngIf="cities.length > 0">
+      <h3>Test Cities Rendering</h3>
+
+    </div>
+    <app-data-table [columns]="cityColumns" [data]="cities" [actions]="cityActions" [showActions]="true"
+      [totalRecords]="filteredCount" [pageSize]="pageSize" [pageNumber]="pageNumber" [loading]="isLoading"
+      (pageChange)="onPageChange($event)" (searchChange)="onSearch()">
+    </app-data-table>
+
+  </div>
+
+</div>

@@ -3,7 +3,6 @@ import { Routes } from '@angular/router';
 import { About } from './Features/about/about';
 import { authGuard } from './Core/Guards/auth-guard';
 
-
 export const routes: Routes = [
   {
     path: '',
@@ -104,6 +103,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./Features/SuperAdmin/Provinces/provinces/provinces')
             .then(m => m.Provinces)
+      },
+      {
+        path: 'city',
+        loadComponent: () =>
+          import('./Features/SuperAdmin/CitiesComponent/city/city')
+            .then(m => m.city)
       },
       {
         path: 'PostTypes',
