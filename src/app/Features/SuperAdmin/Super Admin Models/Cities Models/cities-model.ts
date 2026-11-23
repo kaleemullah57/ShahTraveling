@@ -16,6 +16,7 @@ export interface CityListModel {
   countryName: string;
   provinceId: number;
   provinceName: string;
+  isActive : boolean;
   createdOn: string;
   createdById: number;
   userName: string;

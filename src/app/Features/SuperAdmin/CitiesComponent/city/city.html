@@ -2,7 +2,7 @@
 
   <div class="cities-header">
     <div>
-      <h2>Cities Management</h2>
+      <h2>Cities</h2>
       <p>Manage cities in your travel agency</p>
     </div>
 
@@ -26,8 +26,6 @@
   <div class="cities-table-card">
 
     <div *ngIf="cities.length > 0">
-      <h3>Test Cities Rendering</h3>
-
     </div>
     <app-data-table [columns]="cityColumns" [data]="cities" [actions]="cityActions" [showActions]="true"
       [totalRecords]="filteredCount" [pageSize]="pageSize" [pageNumber]="pageNumber" [loading]="isLoading"

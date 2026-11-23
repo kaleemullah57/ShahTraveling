@@ -2,7 +2,7 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
+import { finalize } from 'rxjs';
 import {
   FormButton,
   FormField,
@@ -71,6 +71,11 @@ export class city implements OnInit {
     label: 'Province Name',
     type: 'text',
     sortable: true
+  },
+  {
+    key: 'isActive',
+    label: 'Status',
+    type:'status'
   },
   {
     key: 'userName',
@@ -264,72 +269,62 @@ openAddCity(): void {
   this.loadCountries();
 }
 
-  onFormSubmit(model: AddCityModel): void {
+// import { finalize } from 'rxjs';
 
-    if (this.isLoading) return;
+onFormSubmit(model: AddCityModel): void {
+  if (this.isLoading) return;
 
-    const payload: AddCityModel = {
-      cityName: model.cityName?.trim(),
-      countryId: Number(model.countryId),
-      provinceId: Number(model.provinceId),
-      isActive: model.isActive ?? true
-    };
+  const payload: AddCityModel = {
+    cityName: model.cityName?.trim(),
+    countryId: Number(model.countryId),
+    provinceId: Number(model.provinceId),
+    isActive: model.isActive ?? true
+  };
 
-    if (!payload.cityName) {
-      this.notificationService.error('City name is required');
-      return;
-    }
+  if (!payload.cityName) {
+    this.notificationService.error('City name is required');
+    return;
+  }
 
-    if (payload.countryId <= 0) {
-      this.notificationService.error('Please select a country');
-      return;
-    }
+  if (payload.countryId <= 0) {
+    this.notificationService.error('Please select a country');
+    return;
+  }
 
-    if (payload.provinceId <= 0) {
-      this.notificationService.error('Please select a province');
-      return;
-    }
+  if (payload.provinceId <= 0) {
+    this.notificationService.error('Please select a province');
+    return;
+  }
 
-    this.isLoading = true;
+  this.isLoading = true;
 
-    this.citiesService.addCity(payload).subscribe({
-
+  this.citiesService.addCity(payload)
+    .pipe(
+      finalize(() => {
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      })
+    )
+    .subscribe({
       next: (response) => {
-
         if (response.success) {
-
           this.notificationService.success(
             response.message || 'City added successfully'
           );
 
           this.formModel = this.getEmptyModel();
           this.showAddForm = false;
-
           this.pageNumber = 1;
           this.loadCities();
-
-        } else {
-
-          this.notificationService.error(
-            response.message || 'Unable to add city'
-          );
-
         }
-
-        this.isLoading = false;
       },
-
       error: (error) => {
-
-        this.notificationService.error(
-          error?.error?.message || 'Failed to add city'
-        );
-
-        this.isLoading = false;
+        console.error('Add City Error:', error);
+        // Error notification is handled by the HTTP interceptor.
+        // Keep the form open so the user can correct the city name.
       }
-
     });
-  }
+}
 
   onFormCancel(): void {
     this.formModel = this.getEmptyModel();
