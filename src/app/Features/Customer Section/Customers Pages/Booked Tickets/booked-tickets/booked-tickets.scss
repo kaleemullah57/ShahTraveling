@@ -2090,3 +2090,14 @@
   .cancel-modal-actions { flex-direction: column-reverse; }
   .keep-ticket-btn, .confirm-cancel-btn { width: 100%; }
 }
+
+
+
+
+/* Hide prices only when printing or generating PDF */
+@media print {
+  .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

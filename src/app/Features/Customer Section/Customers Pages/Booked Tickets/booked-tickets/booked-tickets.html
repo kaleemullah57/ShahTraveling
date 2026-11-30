@@ -529,7 +529,7 @@
             </div>
 
 
-            <div class="ticket-info-item">
+            <!-- <div class="ticket-info-item">
 
               <span>
                 PASSENGER ID
@@ -539,7 +539,7 @@
                 #{{ passenger.bookingPassengerId }}
               </strong>
 
-            </div>
+            </div> -->
 
 
             <div class="ticket-info-item">
@@ -766,6 +766,254 @@
             </div>
 
           </div>
+
+          
+<!-- =========================================================
+     RETURN FLIGHT DETAILS
+========================================================= -->
+
+<div class="flight-route-section"
+     *ngIf="passenger.ReturnAiroplanDetailJson as returnFlight">
+
+  <!-- RETURN AIRLINE -->
+
+  <div class="route-airline">
+
+    <span class="route-label">
+      RETURN AIRLINE
+    </span>
+
+    <strong>
+      {{ returnFlight.returnAirline || '-' }}
+    </strong>
+
+  </div>
+
+  <!-- RETURN ROUTE -->
+
+  <div class="route-main">
+
+    <!-- FROM -->
+
+    <div class="route-airport">
+
+      <span class="route-label">
+        RETURN FROM
+      </span>
+
+      <strong>
+        {{ returnFlight.returnFromAirport || '-' }}
+      </strong>
+
+      <span class="route-datetime">
+        {{
+          returnFlight.returnDepartureDateTime
+            ? (returnFlight.returnDepartureDateTime | date:'dd MMM yyyy, HH:mm')
+            : '-'
+        }}
+      </span>
+
+    </div>
+
+    <!-- FLIGHT ARROW -->
+
+    <div class="route-connector">
+
+      <div class="route-line"></div>
+
+      <i class="fa fa-plane"></i>
+
+      <div class="route-line"></div>
+
+    </div>
+
+    <!-- TO -->
+
+    <div class="route-airport route-airport-to">
+
+      <span class="route-label">
+        RETURN TO
+      </span>
+
+      <strong>
+        {{ returnFlight.returnToAirport || '-' }}
+      </strong>
+
+      <span class="route-datetime">
+        {{
+          returnFlight.returnArrivalDateTime
+            ? (returnFlight.returnArrivalDateTime | date:'dd MMM yyyy, HH:mm')
+            : '-'
+        }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- RETURN ROUTE TYPE -->
+
+  <div class="flight-baggage-details">
+
+    <div class="travel-details-row">
+
+      <div class="travel-detail-item">
+
+        <span>
+          <i class="fa fa-route"></i>
+          RETURN ROUTE TYPE
+        </span>
+
+        <strong>
+          {{ returnFlight.returnFlightRoute || '-' }}
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- =========================================================
+     RETURN FLIGHT STOPS
+========================================================= -->
+
+<div class="flight-stops-section"
+     *ngIf="passenger.ReturnStopsJSON?.length">
+
+  <div class="flight-stops-header">
+
+    <div class="flight-stops-title">
+
+      <div class="flight-stops-icon">
+        <i class="fa fa-route"></i>
+      </div>
+
+      <div>
+
+        <span>RETURN JOURNEY ROUTE</span>
+
+        <strong>
+          Return Flight Stops
+        </strong>
+
+      </div>
+
+    </div>
+
+    <div class="journey-type">
+      Return
+    </div>
+
+  </div>
+
+  <div class="flight-stops-list">
+
+    <div class="flight-stop"
+         *ngFor="let stop of passenger.ReturnStopsJSON; let i = index">
+
+      <div class="stop-timeline">
+
+        <div class="stop-dot">
+          {{ stop.stopNumber }}
+        </div>
+
+        <div class="stop-line"
+             *ngIf="i < passenger.ReturnStopsJSON.length - 1">
+        </div>
+
+      </div>
+
+      <div class="stop-content">
+
+        <div class="stop-airport-block">
+
+          <div class="stop-label">
+            RETURN STOP {{ stop.stopNumber }}
+          </div>
+
+          <div class="stop-airport-name">
+
+            <i class="fa fa-plane"></i>
+
+            <strong>
+              {{ stop.airportName || '-' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="stop-schedule">
+
+          <div class="schedule-item">
+
+            <span class="schedule-label">
+              ARRIVAL
+            </span>
+
+            <strong>
+              {{
+                stop.arrivalDateTime
+                  ? (stop.arrivalDateTime | date:'dd MMM yyyy')
+                  : '-'
+              }}
+            </strong>
+
+            <small>
+              {{
+                stop.arrivalDateTime
+                  ? (stop.arrivalDateTime | date:'HH:mm')
+                  : '-'
+              }}
+            </small>
+
+          </div>
+
+          <div class="schedule-divider">
+            <i class="fa fa-arrow-right"></i>
+          </div>
+
+          <div class="schedule-item">
+
+            <span class="schedule-label">
+              DEPARTURE
+            </span>
+
+            <strong>
+              {{
+                stop.departureDateTime
+                  ? (stop.departureDateTime | date:'dd MMM yyyy')
+                  : '-'
+              }}
+            </strong>
+
+            <small>
+              {{
+                stop.departureDateTime
+                  ? (stop.departureDateTime | date:'HH:mm')
+                  : '-'
+              }}
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
 
 
 
@@ -1045,7 +1293,7 @@
           <!-- PASSENGER FARE -->
           <!-- ============================================= -->
 
-          <div class="individual-ticket-fare">
+          <div class="individual-ticket-fare no-print">
 
             <div>
 
@@ -1294,7 +1542,7 @@
 
               <i class="fa fa-times-circle"></i>
 
-              Cancel This Ticket
+              Cancel Ticket
 
             </button>
 
@@ -1337,7 +1585,7 @@
 
               <i class="fa fa-download"></i>
 
-              Download This Ticket
+              Download Ticket
 
             </button>
 

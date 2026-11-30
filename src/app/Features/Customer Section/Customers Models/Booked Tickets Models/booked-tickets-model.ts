@@ -47,7 +47,7 @@ export interface CustomerBookingPassenger {
 
   fromAirportId: number | null;
   fromAirport: string | null;
-  departureDateTime : Date,
+  departureDateTime: Date,
   toAirportId: number | null;
   toAirport: string | null;
   arrivalDateTime: Date,
@@ -78,6 +78,10 @@ export interface CustomerBookingPassenger {
 
   cancellationTypeId: number | null;
   cancellationTypeName: string | null;
+
+
+  ReturnAiroplanDetailJson: CustomerBookingReturnFlight | null;
+ReturnStopsJSON: CustomerBookingReturnStop[];
 }
 
 export interface CustomerBooking {
@@ -101,6 +105,38 @@ export interface CustomerBooking {
 }
 
 
+
+
+export interface CustomerBookingReturnFlight {
+  returnAirlineId: number | null;
+  returnAirline: string | null;
+
+  returnFromAirportId: number | null;
+  returnFromAirport: string | null;
+
+  returnToAirportId: number | null;
+  returnToAirport: string | null;
+
+  returnDepartureDateTime: string | null;
+  returnArrivalDateTime: string | null;
+
+  returnFlightRouteTypeId: number | null;
+  returnFlightRoute: string | null;
+}
+
+export interface CustomerBookingReturnStop {
+  stopNumber: number | null;
+  purchaseInvoiceItemId: number | null;
+  airportId: number | null;
+  airportName: string | null;
+  arrivalDateTime: string | null;
+  departureDateTime: string | null;
+  createdDate: string | null;
+}
+
+
+
+
 export interface CustomerBookingApiResponse {
   status: boolean;
   statusCode: number;
@@ -108,6 +144,10 @@ export interface CustomerBookingApiResponse {
   data: CustomerBooking[];
   success: boolean;
 }
+
+
+
+
 
 
 

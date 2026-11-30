@@ -196,30 +196,55 @@ export class BookedTickets implements OnInit {
       .getCustomerBookings(request)
       .subscribe({
 
+        // next: (response) => {
+
+        //   this.isLoading = false;
+
+        //   if (
+        //     response?.status &&
+        //     response?.data
+        //   ) {
+
+        //     this.bookings =
+        //       response.data;
+
+        //     this.totalCount =
+        //       response.data.length;
+
+        //   } else {
+
+        //     this.bookings = [];
+
+        //     this.totalCount = 0;
+        //   }
+
+        //   this.cdr.detectChanges();
+        // },
         next: (response) => {
 
-          this.isLoading = false;
+  console.log('FULL API RESPONSE:', response);
 
-          if (
-            response?.status &&
-            response?.data
-          ) {
+  if (response?.status && response?.data) {
 
-            this.bookings =
-              response.data;
+    this.bookings = response.data;
 
-            this.totalCount =
-              response.data.length;
+    console.log(
+      'PASSENGER DETAILS:',
+      this.bookings.map(x => x.passengerBookingDetails)
+    );
 
-          } else {
+    this.totalCount = response.data.length;
 
-            this.bookings = [];
+  } else {
 
-            this.totalCount = 0;
-          }
+    this.bookings = [];
+    this.totalCount = 0;
+  }
 
-          this.cdr.detectChanges();
-        },
+  this.isLoading = false;
+
+  this.cdr.detectChanges();
+},
 
         error: (error) => {
 
@@ -267,6 +292,7 @@ export class BookedTickets implements OnInit {
 
 
 
+
 async downloadPassengerTicket(
   booking: CustomerBooking,
   passenger: CustomerBookingPassenger
@@ -276,7 +302,6 @@ async downloadPassengerTicket(
     return;
   }
 
-  // Which passenger index is this?
   const index = booking.passengerBookingDetails.findIndex(
     p => p.bookingPassengerId === passenger.bookingPassengerId
   );
@@ -291,20 +316,31 @@ async downloadPassengerTicket(
     return;
   }
 
-  // Temporarily hide the download button inside the captured area
+  // Hide download footer
   const footerBtn = ticketElement.querySelector(
     '.individual-ticket-footer'
   ) as HTMLElement | null;
 
-  if (footerBtn) {
-    footerBtn.style.display = 'none';
-  }
+  // Find Unit Price and Total Price section
+  const fareElement = ticketElement.querySelector(
+    '.individual-ticket-fare'
+  ) as HTMLElement | null;
 
   try {
 
-    // Convert the ticket card into a canvas
+    // Temporarily hide footer
+    if (footerBtn) {
+      footerBtn.style.display = 'none';
+    }
+
+    // Temporarily hide Unit Price and Total Price
+    if (fareElement) {
+      fareElement.style.display = 'none';
+    }
+
+    // Capture ticket without fare
     const canvas = await html2canvas(ticketElement, {
-      scale: 2,                 // high quality
+      scale: 2,
       useCORS: true,
       backgroundColor: '#ffffff',
       logging: false
@@ -312,31 +348,27 @@ async downloadPassengerTicket(
 
     const imgData = canvas.toDataURL('image/png');
 
-    // Create A4 PDF (portrait, millimeters)
     const pdf = new jsPDF('p', 'mm', 'a4');
 
-    const pageWidth  = pdf.internal.pageSize.getWidth();
+    const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
 
-    const margin    = 10; // mm
-    const maxWidth  = pageWidth  - margin * 2;
+    const margin = 10;
+    const maxWidth = pageWidth - margin * 2;
     const maxHeight = pageHeight - margin * 2;
 
-    // Keep aspect ratio
-    const imgWidth  = maxWidth;
+    const imgWidth = maxWidth;
     const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-    // If the ticket is taller than the page, scale it down
-    let finalWidth  = imgWidth;
+    let finalWidth = imgWidth;
     let finalHeight = imgHeight;
 
     if (imgHeight > maxHeight) {
       finalHeight = maxHeight;
-      finalWidth  = (canvas.width * finalHeight) / canvas.height;
+      finalWidth = (canvas.width * finalHeight) / canvas.height;
     }
 
-    // Center horizontally
-    const x = (pageWidth  - finalWidth)  / 2;
+    const x = (pageWidth - finalWidth) / 2;
     const y = margin;
 
     pdf.addImage(
@@ -350,12 +382,10 @@ async downloadPassengerTicket(
       'FAST'
     );
 
-    // Build a clean filename
     const fileName =
       `Ticket_${booking.bookingReference}_${passenger.passengerName
         ?.replace(/\s+/g, '_') || 'Passenger'}.pdf`;
 
-    // ⬇️ Real download — no print dialog
     pdf.save(fileName);
 
   } catch (error) {
@@ -364,12 +394,19 @@ async downloadPassengerTicket(
 
   } finally {
 
-    // Restore the hidden footer button
+    // Restore download footer
     if (footerBtn) {
       footerBtn.style.display = '';
     }
+
+    // Restore Unit Price and Total Price on webpage
+    if (fareElement) {
+      fareElement.style.display = '';
+    }
+
   }
 }
+
 
 
 

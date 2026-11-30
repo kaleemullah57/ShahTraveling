@@ -313,6 +313,8 @@
 
           </div>
 
+          
+
 
           <div class="booking-info-grid">
 
@@ -361,6 +363,8 @@
           </div>
 
         </section>
+
+        
 
 
         <!-- =================================================
@@ -499,6 +503,178 @@
           </div>
 
         </section>
+
+        
+<!-- RETURN FLIGHT INFORMATION -->
+<section
+  class="neo-section"
+  *ngIf="selectedBooking.returnFlight as returnFlight"
+>
+
+  <div class="section-heading">
+
+    <div class="section-icon">
+      ✈
+    </div>
+
+    <div>
+      <h3>Return Flight Information</h3>
+      <span>Return journey and flight details</span>
+    </div>
+
+  </div>
+
+  <!-- RETURN ROUTE -->
+  <div class="flight-route">
+
+    <div class="airport-block">
+
+      <div class="airport-code">
+        {{ returnFlight.returnFromAirport | slice:0:3 | uppercase }}
+      </div>
+
+      <div class="airport-details">
+        <span>From</span>
+
+        <strong>
+          {{ returnFlight.returnFromAirport }}
+        </strong>
+      </div>
+
+    </div>
+
+    <div class="route-line">
+
+      <span class="route-dot"></span>
+      <span class="route-dashes"></span>
+      <span class="plane-icon">✈</span>
+      <span class="route-dashes"></span>
+      <span class="route-dot"></span>
+
+    </div>
+
+    <div class="airport-block destination">
+
+      <div class="airport-code">
+        {{ returnFlight.returnToAirport | slice:0:3 | uppercase }}
+      </div>
+
+      <div class="airport-details">
+        <span>To</span>
+
+        <strong>
+          {{ returnFlight.returnToAirport }}
+        </strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RETURN FLIGHT DETAILS -->
+  <div class="ticket-meta-grid">
+
+    <div class="ticket-meta">
+      <div>
+        <span>Airline</span>
+
+        <strong>
+          {{ returnFlight.returnAirline }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="ticket-meta">
+      <div>
+        <span>Departure</span>
+
+        <strong>
+          {{ returnFlight.returnDepartureDateTime
+            | date:'dd MMM yyyy, h:mm a' }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="ticket-meta">
+      <div>
+        <span>Arrival</span>
+
+        <strong>
+          {{ returnFlight.returnArrivalDateTime
+            | date:'dd MMM yyyy, h:mm a' }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="ticket-meta">
+      <div>
+        <span>Flight Route</span>
+
+        <strong>
+          {{ returnFlight.returnFlightRoute }}
+        </strong>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RETURN JOURNEY STOPS -->
+<section
+  class="neo-section"
+  *ngIf="selectedBooking.returnStopList?.length"
+>
+
+  <div class="section-heading">
+
+    <div class="section-icon">
+      ⇄
+    </div>
+
+    <div>
+      <h3>Return Journey Stops</h3>
+      <span>Intermediate return airports</span>
+    </div>
+
+  </div>
+
+  <div class="stops-list">
+
+    <div
+      class="stop-item"
+      *ngFor="let stop of selectedBooking.returnStopList"
+    >
+
+      <div class="stop-number">
+        {{ stop.stopNumber }}
+      </div>
+
+      <div class="stop-info">
+
+        <strong>
+          {{ stop.airportName }}
+        </strong>
+
+        <span>
+          Arrival:
+          {{ stop.arrivalDateTime | date:'dd MMM, h:mm a' }}
+        </span>
+
+        <span>
+          Departure:
+          {{ stop.departureDateTime | date:'dd MMM, h:mm a' }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
 
 
         <!-- =================================================

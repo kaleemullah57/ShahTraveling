@@ -90,7 +90,47 @@ export interface PendingHoldBooking {
   toAirport: string;
 
   stops?: string | null;
+  
   stopList: PendingHoldBookingStop[];
+  returnAiroplanDetailJson?: string | null;
+  returnStopsJSON?: string | null;
+  returnFlight?: PendingHoldReturnFlight | null;
+  returnStopList: PendingHoldReturnStop[];
+}
+
+
+export interface PendingHoldReturnFlight {
+  returnAirlineId?: number | null;
+  returnAirline?: string | null;
+
+  returnFromAirportId?: number | null;
+  returnFromAirport?: string | null;
+
+  returnToAirportId?: number | null;
+  returnToAirport?: string | null;
+
+  returnDepartureDateTime?: string | null;
+  returnArrivalDateTime?: string | null;
+
+  returnFlightRouteTypeId?: number | null;
+  returnFlightRoute?: string | null;
+}
+
+
+export interface PendingHoldReturnStop {
+  stopNumber: number;
+
+  purchaseInvoiceItemId: number;
+
+  airportId: number;
+
+  airportName?: string | null;
+
+  arrivalDateTime?: string | null;
+
+  departureDateTime?: string | null;
+
+  createdDate?: string | null;
 }
 
 
