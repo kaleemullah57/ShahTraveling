@@ -169,7 +169,7 @@ app-topbar {
 
   letter-spacing: 2px;
 
-  color: #93c5fd;
+  color: #f9fafc;
 
 }
 
@@ -178,7 +178,7 @@ app-topbar {
 
   margin: 0 0 15px;
 
-  font-size: 38px;
+  font-size: 28px;
 
   line-height: 1.2;
 
@@ -482,7 +482,7 @@ app-topbar {
   display: grid;
 
   grid-template-columns:
-    repeat(4, minmax(0, 1fr));
+    repeat(5, minmax(0, 1fr));
 
   gap: 20px;
 

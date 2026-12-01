@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SharedTicketService } from '../../../../../Core/Services/public Services/Shared Tickets Service/shared-ticket-service';
 import { SharedTicketModel, SharedTicketsRequest } from '../../../../../Core/Models/Public Tickets/shared-ticket-model';
 import { TicketRealtimeService, TicketUpdatedEvent } from '../../../../../Shared/components/TicketRealtimeService/ticket-realtime-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tickets',
@@ -16,6 +17,7 @@ export class Tickets implements OnInit, OnDestroy {
 
   private sharedTicketsService = inject(SharedTicketService);
   private ticketRealtimeService = inject(TicketRealtimeService);
+  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
 
   tickets: SharedTicketModel[] = [];
@@ -51,7 +53,6 @@ export class Tickets implements OnInit, OnDestroy {
   ];
 
   actions: any[] = [];
-  router: any;
 
 
   ngOnInit(): void {

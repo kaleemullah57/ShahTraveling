@@ -1,14 +1,10 @@
-<div
-  class="admin-layout"
-  [class.sidebar-collapsed]="!sidebarOpen">
+<div class="admin-layout" [class.sidebar-collapsed]="!sidebarOpen">
 
   <!-- =====================================================
        SIDEBAR
        ===================================================== -->
 
-  <app-sidebar
-    [isOpen]="sidebarOpen"
-    (closeMenu)="closeSidebar()">
+  <app-sidebar [isOpen]="sidebarOpen" (closeMenu)="closeSidebar()">
   </app-sidebar>
 
 
@@ -22,8 +18,7 @@
          TOPBAR
          =================================================== -->
 
-    <app-topbar
-      (menuToggle)="toggleSidebar()">
+    <app-topbar (menuToggle)="toggleSidebar()">
     </app-topbar>
 
 
@@ -35,591 +30,547 @@
 
       @if (isDashboardHome) {
 
-        <!-- =================================================
+      <!-- =================================================
              WELCOME HERO
              ================================================= -->
 
-        <section class="welcome-section">
+      
+<section class="welcome-section">
 
-          <div class="welcome-content">
+  <!-- LEFT CONTENT -->
+  <div class="welcome-content">
 
-            <div class="welcome-label">
-              BRANCH ADMIN PANEL
-            </div>
+    <div class="welcome-label">
+      BRANCH <span style="color:aqua"> {{branchName}} </span> ADMIN PANEL
+    </div>
 
-            <h1>
-              Welcome back,
-              <span>{{ userName }}</span>
-            </h1>
+    <h1>
+      Welcome 
+      <span>{{ userName }}</span> To <span> {{ branchName }} </span>
+    </h1>
 
-            <p>
-              Manage your branch, bookings, customers,
-              destinations and travel services from one place.
-            </p>
+    <p>
+      Manage your branch, bookings, customers,
+      destinations and travel services from one place.
+    </p>
 
+    <!-- <div class="welcome-actions">
 
-            <div class="welcome-actions">
+      <button type="button" class="primary-btn">
+        <i class="fa-solid fa-plus"></i>
+        Create New Package
+      </button>
 
-              <button
-                type="button"
-                class="primary-btn">
+      <button type="button" class="secondary-btn">
+        <i class="fa-solid fa-chart-line"></i>
+        View Reports
+      </button>
 
-                <i class="fa-solid fa-plus"></i>
+    </div> -->
 
-                Create New Package
+  </div>
 
-              </button>
+  <!-- RIGHT VISUAL -->
+  <div class="welcome-visual">
 
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="orbit orbit-three"></div>
 
-              <button
-                type="button"
-                class="secondary-btn">
+    <div class="plane-icon">
+      <i class="fa-solid fa-plane"></i>
+    </div>
 
-                <i class="fa-solid fa-chart-line"></i>
+    <div class="floating-card card-one">
+      <div class="floating-icon">
+        <i class="fa-solid fa-calendar-check"></i>
+      </div>
+      <div>
+        <strong>{{ dashboardStatistics.totalBookings }}</strong>
+        <span>Total Bookings</span>
+      </div>
+    </div>
 
-                View Reports
+    <div class="floating-card card-two">
+      <div class="floating-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div>
+        <strong>{{ dashboardStatistics.total_Confirmed }}</strong>
+        <span>Confirmed</span>
+      </div>
+    </div>
 
-              </button>
+    <div class="floating-card card-three">
+      <div class="floating-icon">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div>
+        <strong>{{ dashboardStatistics.total_Held }}</strong>
+        <span>On Hold</span>
+      </div>
+    </div>
 
-            </div>
+  </div>
 
-          </div>
-
-
-          <!-- =================================================
-               HERO VISUAL
-               ================================================= -->
-
-          <div class="welcome-visual">
-
-            <div class="orbit orbit-one"></div>
-
-            <div class="orbit orbit-two"></div>
-
-            <div class="orbit orbit-three"></div>
-
-
-            <div class="plane-icon">
-
-              <i class="fa-solid fa-plane"></i>
-
-            </div>
-
-
-            <div class="floating-card card-one">
-
-              <div class="floating-icon">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-
-              <div>
-                <strong>126</strong>
-                <span>Destinations</span>
-              </div>
-
-            </div>
-
-
-            <div class="floating-card card-two">
-
-              <div class="floating-icon">
-                <i class="fa-solid fa-calendar-check"></i>
-              </div>
-
-              <div>
-                <strong>1,284</strong>
-                <span>Bookings</span>
-              </div>
-
-            </div>
+</section>
 
 
-            <div class="floating-card card-three">
 
-              <div class="floating-icon">
-                <i class="fa-solid fa-users"></i>
-              </div>
-
-              <div>
-                <strong>8,492</strong>
-                <span>Customers</span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-
-        <!-- =================================================
+      <!-- =================================================
              STATISTICS
              ================================================= -->
 
-        <section class="stats-grid">
+      <section class="stats-grid">
 
-          <div
-            class="stat-card"
-            *ngFor="let stat of stats">
+        <div class="stat-card" *ngFor="let stat of stats">
 
-            <div class="stat-card-top">
+          <div class="stat-card-top">
 
-              <div class="stat-icon">
+            <div class="stat-icon">
 
-                <i [class]="stat.icon"></i>
-
-              </div>
-
-              <span class="stat-change">
-                {{ stat.change }}
-              </span>
+              <i [class]="stat.icon"></i>
 
             </div>
 
-
-            <div class="stat-info">
-
-              <span class="stat-title">
-                {{ stat.title }}
-              </span>
-
-              <h3>
-                {{ stat.value }}
-              </h3>
-
-            </div>
+            <span class="stat-change">
+              {{ stat.change }}
+            </span>
 
           </div>
 
-        </section>
+
+          <div class="stat-info">
+
+            <span class="stat-title">
+              {{ stat.title }}
+            </span>
+
+            <h3>
+              {{ stat.value }}
+            </h3>
+
+          </div>
+
+        </div>
+
+      </section>
 
 
-        <!-- =================================================
+      <!-- =================================================
              REVENUE + CHART
              ================================================= -->
 
-        <section class="dashboard-grid">
+      <section class="dashboard-grid">
 
-          <div class="dashboard-card revenue-card">
+        <div class="dashboard-card revenue-card">
 
-            <div class="card-header">
-
-              <div>
-
-                <span class="card-label">
-                  FINANCIAL OVERVIEW
-                </span>
-
-                <h2>
-                  Revenue Overview
-                </h2>
-
-              </div>
-
-
-              <button
-                type="button"
-                class="card-menu">
-
-                <i class="fa-solid fa-ellipsis"></i>
-
-              </button>
-
-            </div>
-
-
-            <div class="revenue-summary">
-
-              <div>
-
-                <span>
-                  Total Revenue
-                </span>
-
-                <strong>
-                  $84,290
-                </strong>
-
-              </div>
-
-
-              <div class="revenue-growth">
-
-                <i class="fa-solid fa-arrow-up"></i>
-
-                18.7%
-
-              </div>
-
-            </div>
-
-
-            <div class="chart-container">
-
-              <div class="chart-y-axis">
-
-                <span>$100k</span>
-                <span>$75k</span>
-                <span>$50k</span>
-                <span>$25k</span>
-                <span>$0</span>
-
-              </div>
-
-
-              <div class="chart-area">
-
-                <div class="chart-grid-line"></div>
-                <div class="chart-grid-line"></div>
-                <div class="chart-grid-line"></div>
-                <div class="chart-grid-line"></div>
-                <div class="chart-grid-line"></div>
-
-
-                <div class="chart-bars">
-
-                  <div class="chart-bar">
-                    <span style="height: 45%"></span>
-                    <label>Jan</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 60%"></span>
-                    <label>Feb</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 52%"></span>
-                    <label>Mar</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 72%"></span>
-                    <label>Apr</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 65%"></span>
-                    <label>May</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 82%"></span>
-                    <label>Jun</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 90%"></span>
-                    <label>Jul</label>
-                  </div>
-
-                  <div class="chart-bar">
-                    <span style="height: 78%"></span>
-                    <label>Aug</label>
-                  </div>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <!-- =================================================
-               RECENT BOOKINGS
-               ================================================= -->
-
-          <div class="dashboard-card bookings-card">
-
-            <div class="card-header">
-
-              <div>
-
-                <span class="card-label">
-                  ACTIVITY
-                </span>
-
-                <h2>
-                  Recent Bookings
-                </h2>
-
-              </div>
-
-
-              <button
-                type="button"
-                class="view-all-btn">
-
-                View All
-
-                <i class="fa-solid fa-arrow-right"></i>
-
-              </button>
-
-            </div>
-
-
-            <div class="bookings-list">
-
-              <div class="booking-item">
-
-                <div class="booking-avatar">
-                  AK
-                </div>
-
-                <div class="booking-info">
-
-                  <strong>
-                    Ahmed Khan
-                  </strong>
-
-                  <span>
-                    Dubai Tour
-                  </span>
-
-                </div>
-
-                <div class="booking-price">
-                  $1,250
-                </div>
-
-                <span class="booking-status confirmed">
-                  Confirmed
-                </span>
-
-              </div>
-
-
-              <div class="booking-item">
-
-                <div class="booking-avatar">
-                  SK
-                </div>
-
-                <div class="booking-info">
-
-                  <strong>
-                    Sara Khan
-                  </strong>
-
-                  <span>
-                    Turkey Package
-                  </span>
-
-                </div>
-
-                <div class="booking-price">
-                  $2,100
-                </div>
-
-                <span class="booking-status pending">
-                  Pending
-                </span>
-
-              </div>
-
-
-              <div class="booking-item">
-
-                <div class="booking-avatar">
-                  MR
-                </div>
-
-                <div class="booking-info">
-
-                  <strong>
-                    Muhammad Rizwan
-                  </strong>
-
-                  <span>
-                    Saudi Arabia
-                  </span>
-
-                </div>
-
-                <div class="booking-price">
-                  $1,850
-                </div>
-
-                <span class="booking-status confirmed">
-                  Confirmed
-                </span>
-
-              </div>
-
-
-              <div class="booking-item">
-
-                <div class="booking-avatar">
-                  FA
-                </div>
-
-                <div class="booking-info">
-
-                  <strong>
-                    Fatima Ali
-                  </strong>
-
-                  <span>
-                    Malaysia Tour
-                  </span>
-
-                </div>
-
-                <div class="booking-price">
-                  $980
-                </div>
-
-                <span class="booking-status cancelled">
-                  Cancelled
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-
-
-        <!-- =================================================
-             QUICK ACCESS
-             ================================================= -->
-
-        <section class="quick-access-section">
-
-          <div class="section-heading">
+          <div class="card-header">
 
             <div>
 
               <span class="card-label">
-                SHORTCUTS
+                FINANCIAL OVERVIEW
               </span>
 
               <h2>
-                Quick Access
+                Revenue Overview
               </h2>
+
+            </div>
+
+
+            <button type="button" class="card-menu">
+
+              <i class="fa-solid fa-ellipsis"></i>
+
+            </button>
+
+          </div>
+
+
+          <div class="revenue-summary">
+
+            <div>
+
+              <span>
+                Total Revenue
+              </span>
+
+              <strong>
+                $84,290
+              </strong>
+
+            </div>
+
+
+            <div class="revenue-growth">
+
+              <i class="fa-solid fa-arrow-up"></i>
+
+              18.7%
 
             </div>
 
           </div>
 
 
-          <div class="quick-access-grid">
+          <div class="chart-container">
 
-            <a
-              routerLink="/AdminDashboard/Bookings"
-              class="quick-card">
+            <div class="chart-y-axis">
 
-              <div class="quick-icon">
+              <span>$100k</span>
+              <span>$75k</span>
+              <span>$50k</span>
+              <span>$25k</span>
+              <span>$0</span>
 
-                <i class="fa-solid fa-calendar-check"></i>
-
-              </div>
-
-              <div class="quick-content">
-
-                <strong>
-                  Bookings
-                </strong>
-
-                <span>
-                  Manage reservations
-                </span>
-
-              </div>
-
-              <i class="fa-solid fa-arrow-right quick-arrow"></i>
-
-            </a>
+            </div>
 
 
-            <a
-              routerLink="/AdminDashboard/Customers"
-              class="quick-card">
+            <div class="chart-area">
 
-              <div class="quick-icon">
-
-                <i class="fa-solid fa-users"></i>
-
-              </div>
-
-              <div class="quick-content">
-
-                <strong>
-                  Customers
-                </strong>
-
-                <span>
-                  Manage customers
-                </span>
-
-              </div>
-
-              <i class="fa-solid fa-arrow-right quick-arrow"></i>
-
-            </a>
+              <div class="chart-grid-line"></div>
+              <div class="chart-grid-line"></div>
+              <div class="chart-grid-line"></div>
+              <div class="chart-grid-line"></div>
+              <div class="chart-grid-line"></div>
 
 
-            <a
-              routerLink="/AdminDashboard/Packages"
-              class="quick-card">
+              <div class="chart-bars">
 
-              <div class="quick-icon">
+                <div class="chart-bar">
+                  <span style="height: 45%"></span>
+                  <label>Jan</label>
+                </div>
 
-                <i class="fa-solid fa-suitcase-rolling"></i>
+                <div class="chart-bar">
+                  <span style="height: 60%"></span>
+                  <label>Feb</label>
+                </div>
 
-              </div>
+                <div class="chart-bar">
+                  <span style="height: 52%"></span>
+                  <label>Mar</label>
+                </div>
 
-              <div class="quick-content">
+                <div class="chart-bar">
+                  <span style="height: 72%"></span>
+                  <label>Apr</label>
+                </div>
 
-                <strong>
-                  Packages
-                </strong>
+                <div class="chart-bar">
+                  <span style="height: 65%"></span>
+                  <label>May</label>
+                </div>
 
-                <span>
-                  Manage travel packages
-                </span>
+                <div class="chart-bar">
+                  <span style="height: 82%"></span>
+                  <label>Jun</label>
+                </div>
+
+                <div class="chart-bar">
+                  <span style="height: 90%"></span>
+                  <label>Jul</label>
+                </div>
+
+                <div class="chart-bar">
+                  <span style="height: 78%"></span>
+                  <label>Aug</label>
+                </div>
 
               </div>
 
-              <i class="fa-solid fa-arrow-right quick-arrow"></i>
-
-            </a>
-
-
-            <a
-              routerLink="/AdminDashboard/Destinations"
-              class="quick-card">
-
-              <div class="quick-icon">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-              </div>
-
-              <div class="quick-content">
-
-                <strong>
-                  Destinations
-                </strong>
-
-                <span>
-                  Manage destinations
-                </span>
-
-              </div>
-
-              <i class="fa-solid fa-arrow-right quick-arrow"></i>
-
-            </a>
+            </div>
 
           </div>
 
-        </section>
+        </div>
+
+
+        <!-- =================================================
+               RECENT BOOKINGS
+               ================================================= -->
+
+        <div class="dashboard-card bookings-card">
+
+          <div class="card-header">
+
+            <div>
+
+              <span class="card-label">
+                ACTIVITY
+              </span>
+
+              <h2>
+                Recent Bookings
+              </h2>
+
+            </div>
+
+
+            <button type="button" class="view-all-btn">
+
+              View All
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+          </div>
+
+
+          <div class="bookings-list">
+
+            <div class="booking-item">
+
+              <div class="booking-avatar">
+                AK
+              </div>
+
+              <div class="booking-info">
+
+                <strong>
+                  Ahmed Khan
+                </strong>
+
+                <span>
+                  Dubai Tour
+                </span>
+
+              </div>
+
+              <div class="booking-price">
+                $1,250
+              </div>
+
+              <span class="booking-status confirmed">
+                Confirmed
+              </span>
+
+            </div>
+
+
+            <div class="booking-item">
+
+              <div class="booking-avatar">
+                SK
+              </div>
+
+              <div class="booking-info">
+
+                <strong>
+                  Sara Khan
+                </strong>
+
+                <span>
+                  Turkey Package
+                </span>
+
+              </div>
+
+              <div class="booking-price">
+                $2,100
+              </div>
+
+              <span class="booking-status pending">
+                Pending
+              </span>
+
+            </div>
+
+
+            <div class="booking-item">
+
+              <div class="booking-avatar">
+                MR
+              </div>
+
+              <div class="booking-info">
+
+                <strong>
+                  Muhammad Rizwan
+                </strong>
+
+                <span>
+                  Saudi Arabia
+                </span>
+
+              </div>
+
+              <div class="booking-price">
+                $1,850
+              </div>
+
+              <span class="booking-status confirmed">
+                Confirmed
+              </span>
+
+            </div>
+
+
+            <div class="booking-item">
+
+              <div class="booking-avatar">
+                FA
+              </div>
+
+              <div class="booking-info">
+
+                <strong>
+                  Fatima Ali
+                </strong>
+
+                <span>
+                  Malaysia Tour
+                </span>
+
+              </div>
+
+              <div class="booking-price">
+                $980
+              </div>
+
+              <span class="booking-status cancelled">
+                Cancelled
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+             QUICK ACCESS
+             ================================================= -->
+
+      <section class="quick-access-section">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="card-label">
+              SHORTCUTS
+            </span>
+
+            <h2>
+              Quick Access
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="quick-access-grid">
+
+          <a routerLink="/AdminDashboard/Bookings" class="quick-card">
+
+            <div class="quick-icon">
+
+              <i class="fa-solid fa-calendar-check"></i>
+
+            </div>
+
+            <div class="quick-content">
+
+              <strong>
+                Bookings
+              </strong>
+
+              <span>
+                Manage reservations
+              </span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+          </a>
+
+
+          <a routerLink="/AdminDashboard/Customers" class="quick-card">
+
+            <div class="quick-icon">
+
+              <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div class="quick-content">
+
+              <strong>
+                Customers
+              </strong>
+
+              <span>
+                Manage customers
+              </span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+          </a>
+
+
+          <a routerLink="/AdminDashboard/Packages" class="quick-card">
+
+            <div class="quick-icon">
+
+              <i class="fa-solid fa-suitcase-rolling"></i>
+
+            </div>
+
+            <div class="quick-content">
+
+              <strong>
+                Packages
+              </strong>
+
+              <span>
+                Manage travel packages
+              </span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+          </a>
+
+
+          <a routerLink="/AdminDashboard/Destinations" class="quick-card">
+
+            <div class="quick-icon">
+
+              <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+            <div class="quick-content">
+
+              <strong>
+                Destinations
+              </strong>
+
+              <span>
+                Manage destinations
+              </span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+          </a>
+
+        </div>
+
+      </section>
 
       }
 

@@ -144,40 +144,9 @@
           <span class="results-eyebrow">
             SHAH TRAVELING AGENCY
           </span>
-
-          <h2>
-            Available Flights
-          </h2>
-
-          <p>
-            {{ totalRecords }} results found
+          <p *ngIf="totalRecords > 0">
+            {{ totalRecords }} Flight {{ totalRecords > 1 ? 's' : '' }} Available
           </p>
-
-        </div>
-
-
-        <!-- SORT -->
-        <div class="flight-sort-tabs">
-
-          <button type="button" class="active">
-
-            Lowest Price
-
-          </button>
-
-
-          <button type="button">
-
-            Most Popular
-
-          </button>
-
-
-          <button type="button">
-
-            Our Trending
-
-          </button>
 
         </div>
 
@@ -247,64 +216,64 @@
 
       <div class="country-route-groups">
 
-  @for (group of ticketGroups; track group.key) {
+        @for (group of ticketGroups; track group.key) {
 
-    <section class="country-route-group">
+        <section class="country-route-group">
 
-      <!-- COUNTRY ROUTE HEADER -->
-      <header class="country-route-header">
+          <!-- COUNTRY ROUTE HEADER -->
+          <header class="country-route-header">
 
-        <div class="country-route-icon">
-          <i class="fa fa-globe"></i>
-        </div>
+            <div class="country-route-icon">
+              <i class="fa fa-globe"></i>
+            </div>
 
-        <div class="country-route-title">
-          <span class="route-eyebrow">FLIGHT DESTINATION</span>
+            <div class="country-route-title">
+              <span class="route-eyebrow">FLIGHT DESTINATION</span>
 
-          <h3>
-            {{ group.fromCountry }}
-            <i class="fa fa-long-arrow-right"></i>
-            {{ group.toCountry }}
-          </h3>
+              <h3>
+                {{ group.fromCountry }}
+                <i class="fa fa-long-arrow-right"></i>
+                {{ group.toCountry }}
+              </h3>
 
-          <p>
-            {{ group.oneWayTickets.length + group.roundTripTickets.length }}
-            ticket(s) available on this route
-          </p>
-        </div>
+              <p>
+                {{ group.oneWayTickets.length + group.roundTripTickets.length }}
+                ticket(s) available on this route
+              </p>
+            </div>
 
-        <div class="country-route-plane">
-          <i class="fa fa-plane"></i>
-        </div>
+            <div class="country-route-plane">
+              <i class="fa fa-plane"></i>
+            </div>
 
-      </header>
+          </header>
 
 
-      <!-- ==============================================
+          <!-- ==============================================
            ONE-WAY TICKETS
       =============================================== -->
 
-      @if (group.oneWayTickets.length > 0) {
+          @if (group.oneWayTickets.length > 0) {
 
-        <div class="ticket-type-heading">
-          <span class="ticket-type-icon">
-            <i class="fa fa-long-arrow-right"></i>
-          </span>
+          <div class="ticket-type-heading">
+            <span class="ticket-type-icon">
+              <i class="fa fa-long-arrow-right"></i>
+            </span>
 
-          <div>
-            <h4>One-way flights</h4>
-            <p>Single journey tickets</p>
+            <div>
+              <h4>One-way flights</h4>
+              <p>Single journey tickets</p>
+            </div>
+
+            <span class="ticket-type-count">
+              {{ group.oneWayTickets.length }}
+            </span>
           </div>
 
-          <span class="ticket-type-count">
-            {{ group.oneWayTickets.length }}
-          </span>
-        </div>
 
+          <div class="grouped-ticket-list">
 
-        <div class="grouped-ticket-list">
-
-          @for (ticket of group.oneWayTickets; track ticket.purchaseInvoiceItemId) {
+            @for (ticket of group.oneWayTickets; track ticket.purchaseInvoiceItemId) {
 
             <article class="grouped-ticket-card">
 
@@ -324,7 +293,7 @@
                     <span>{{ ticket.airlineName }}</span>
 
                     @if (ticket.ticketTypeName) {
-                      <small>{{ ticket.ticketTypeName }}</small>
+                    <small>{{ ticket.ticketTypeName }}</small>
                     }
                   </div>
                 </div>
@@ -368,45 +337,35 @@
 
 
                 @if (authService.isLoggedIn()) {
-                  <div class="compact-price">
-                    <small>PRICE</small>
-                    <strong>
-                      {{ ticket.sellingPrice | number:'1.0-2' }}
-                    </strong>
-                    <span>USD / passenger</span>
-                  </div>
+                <div class="compact-price">
+                  <small>PRICE</small>
+                  <strong>
+                    {{ ticket.sellingPrice | number:'1.0-2' }}
+                  </strong>
+                  <span> Per / Passenger </span>
+                </div>
                 }
 
 
                 <div class="compact-ticket-actions">
 
                   @if (authService.isLoggedIn()) {
-                    <button
-                      type="button"
-                      class="compact-book-btn"
-                      (click)="openBookingForm(ticket)">
-                      Book
-                    </button>
+                  <button type="button" class="compact-book-btn" (click)="openBookingForm(ticket)">
+                    Book
+                  </button>
                   } @else {
-                    <button
-                      type="button"
-                      class="compact-book-btn"
-                      (click)="seeTicketDetails(ticket)">
-                      Details
-                    </button>
+                  <button type="button" class="compact-book-btn" (click)="seeTicketDetails(ticket)">
+                    Details
+                  </button>
                   }
 
-                  <button
-                    type="button"
-                    class="expand-ticket-btn"
+                  <button type="button" class="expand-ticket-btn"
                     [class.expanded]="isTicketExpanded(ticket.purchaseInvoiceItemId)"
                     [attr.aria-expanded]="isTicketExpanded(ticket.purchaseInvoiceItemId)"
                     [attr.aria-label]="isTicketExpanded(ticket.purchaseInvoiceItemId) ? 'Hide ticket details' : 'Show ticket details'"
                     (click)="toggleTicketDetails(ticket.purchaseInvoiceItemId)">
 
-                    <i
-                      class="fa"
-                      [class.fa-chevron-down]="!isTicketExpanded(ticket.purchaseInvoiceItemId)"
+                    <i class="fa" [class.fa-chevron-down]="!isTicketExpanded(ticket.purchaseInvoiceItemId)"
                       [class.fa-chevron-up]="isTicketExpanded(ticket.purchaseInvoiceItemId)">
                     </i>
 
@@ -420,196 +379,196 @@
               <!-- EXPANDABLE DETAILS -->
               @if (isTicketExpanded(ticket.purchaseInvoiceItemId)) {
 
-                <div class="expanded-ticket-details">
+              <div class="expanded-ticket-details">
 
-                  <div class="expanded-details-heading">
-                    <div>
-                      <span>FLIGHT INFORMATION</span>
-                      <h4>Journey details</h4>
-                    </div>
-
-                    <span class="journey-type-pill">
-                      <i class="fa fa-arrow-right"></i>
-                      One way
-                    </span>
+                <div class="expanded-details-heading">
+                  <div>
+                    <span>FLIGHT INFORMATION</span>
+                    <h4>Journey details</h4>
                   </div>
 
+                  <span class="journey-type-pill">
+                    <i class="fa fa-arrow-right"></i>
+                    One way
+                  </span>
+                </div>
 
-                  <div class="expanded-flight-overview">
 
-                    <div class="expanded-airport">
-                      <span>DEPARTURE</span>
-                      <strong>{{ ticket.fromAirport }}</strong>
-                      <small>{{ ticket.fromCountry }}</small>
-                      <b>{{ ticket.departureDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
-                    </div>
+                <div class="expanded-flight-overview">
 
-                    <!-- <div class="expanded-flight-connector">
+                  <div class="expanded-airport">
+                    <span>DEPARTURE</span>
+                    <strong>{{ ticket.fromAirport }}</strong>
+                    <small>{{ ticket.fromCountry }}</small>
+                    <b>{{ ticket.departureDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
+                  </div>
+
+                  <!-- <div class="expanded-flight-connector">
                       <i class="fa fa-plane"></i>
                       <span>{{ getStopLabel(ticket.stops) }}</span>
                     </div> -->
 
-                    <div class="compact-route-track">
+                  <div class="compact-route-track">
                     <span></span>
                     <i class="fa fa-plane"></i>
                     <span>{{ getStopLabel(ticket.stops) }}</span>
                   </div>
 
-                    <div class="expanded-airport">
-                      <span>ARRIVAL</span>
-                      <strong>{{ ticket.toAirport }}</strong>
-                      <small>{{ ticket.toCountry }}</small>
-                      <b>{{ ticket.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
-                    </div>
-
+                  <div class="expanded-airport">
+                    <span>ARRIVAL</span>
+                    <strong>{{ ticket.toAirport }}</strong>
+                    <small>{{ ticket.toCountry }}</small>
+                    <b>{{ ticket.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
                   </div>
-
-
-                  <div class="expanded-information-grid">
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-ticket"></i>
-                      <div>
-                        <span>Available tickets</span>
-                        <strong>{{ ticket.availableQuantity }}</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-calendar"></i>
-                      <div>
-                        <span>Valid until</span>
-                        <strong>{{ ticket.validUntil | date:'dd MMM yyyy' }}</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-suitcase"></i>
-                      <div>
-                        <span>Checked baggage</span>
-                        <strong>{{ ticket.checkedBaggageKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-briefcase"></i>
-                      <div>
-                        <span>Hand baggage</span>
-                        <strong>{{ ticket.handBaggageKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-shopping-bag"></i>
-                      <div>
-                        <span>Personal item</span>
-                        <strong>{{ ticket.personalItemKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-building"></i>
-                      <div>
-                        <span>Branch</span>
-                        <strong>{{ ticket.branchName || '—' }}</strong>
-                      </div>
-                    </div>
-
-                  </div>
-
-
-                  @if (ticket.stops?.length) {
-
-                    <div class="expanded-stops-section">
-                      <h5>
-                        <i class="fa fa-map-marker"></i>
-                        Connecting stops ({{ ticket.stops.length }})
-                      </h5>
-
-                      <div class="expanded-stops-list">
-
-                        @for (stop of ticket.stops; track stop.stopNumber) {
-
-                          <div class="expanded-stop-row">
-
-                            <span class="expanded-stop-number">
-                              {{ stop.stopNumber }}
-                            </span>
-
-                            <div>
-                              <strong>{{ stop.stopAirport || 'Airport not specified' }}</strong>
-
-                              @if (stop.arrivalDateTime) {
-                                <small>
-                                  <i class="fa fa-sign-in"></i>
-                                  Arrival:
-                                  {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                </small>
-                              }
-
-                              @if (stop.departureDateTime) {
-                                <small>
-                                  <i class="fa fa-sign-out"></i>
-                                  Departure:
-                                  {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                </small>
-                              }
-                            </div>
-
-                          </div>
-
-                        }
-
-                      </div>
-                    </div>
-
-                  } @else {
-
-                    <div class="direct-flight-note">
-                      <i class="fa fa-check-circle"></i>
-                      This flight has no connecting stops.
-                    </div>
-
-                  }
 
                 </div>
+
+
+                <div class="expanded-information-grid">
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-ticket"></i>
+                    <div>
+                      <span>Available tickets</span>
+                      <strong>{{ ticket.availableQuantity }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-calendar"></i>
+                    <div>
+                      <span>Valid until</span>
+                      <strong>{{ ticket.validUntil | date:'dd MMM yyyy' }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-suitcase"></i>
+                    <div>
+                      <span>Checked baggage</span>
+                      <strong>{{ ticket.checkedBaggageKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-briefcase"></i>
+                    <div>
+                      <span>Hand baggage</span>
+                      <strong>{{ ticket.handBaggageKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-shopping-bag"></i>
+                    <div>
+                      <span>Personal item</span>
+                      <strong>{{ ticket.personalItemKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-building"></i>
+                    <div>
+                      <span>Branch</span>
+                      <strong>{{ ticket.branchName || '—' }}</strong>
+                    </div>
+                  </div>
+
+                </div>
+
+
+                @if (ticket.stops?.length) {
+
+                <div class="expanded-stops-section">
+                  <h5>
+                    <i class="fa fa-map-marker"></i>
+                    Connecting stops ({{ ticket.stops.length }})
+                  </h5>
+
+                  <div class="expanded-stops-list">
+
+                    @for (stop of ticket.stops; track stop.stopNumber) {
+
+                    <div class="expanded-stop-row">
+
+                      <span class="expanded-stop-number">
+                        {{ stop.stopNumber }}
+                      </span>
+
+                      <div>
+                        <strong>{{ stop.stopAirport || 'Airport not specified' }}</strong>
+
+                        @if (stop.arrivalDateTime) {
+                        <small>
+                          <i class="fa fa-sign-in"></i>
+                          Arrival:
+                          {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
+                        </small>
+                        }
+
+                        @if (stop.departureDateTime) {
+                        <small>
+                          <i class="fa fa-sign-out"></i>
+                          Departure:
+                          {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
+                        </small>
+                        }
+                      </div>
+
+                    </div>
+
+                    }
+
+                  </div>
+                </div>
+
+                } @else {
+
+                <div class="direct-flight-note">
+                  <i class="fa fa-check-circle"></i>
+                  This flight has no connecting stops.
+                </div>
+
+                }
+
+              </div>
 
               }
 
             </article>
 
+            }
+
+          </div>
+
           }
 
-        </div>
 
-      }
-
-
-      <!-- ==============================================
+          <!-- ==============================================
            ROUND-TRIP TICKETS
       =============================================== -->
 
-      @if (group.roundTripTickets.length > 0) {
+          @if (group.roundTripTickets.length > 0) {
 
-        <div class="ticket-type-heading round-trip-heading">
-          <span class="ticket-type-icon">
-            <i class="fa fa-exchange"></i>
-          </span>
+          <div class="ticket-type-heading round-trip-heading">
+            <span class="ticket-type-icon">
+              <i class="fa fa-exchange"></i>
+            </span>
 
-          <div>
-            <h4>Round-trip flights</h4>
-            <p>Outbound and return journey included</p>
+            <div>
+              <h4>Round-trip flights</h4>
+              <p>Outbound and return journey included</p>
+            </div>
+
+            <span class="ticket-type-count">
+              {{ group.roundTripTickets.length }}
+            </span>
           </div>
 
-          <span class="ticket-type-count">
-            {{ group.roundTripTickets.length }}
-          </span>
-        </div>
 
+          <div class="grouped-ticket-list">
 
-        <div class="grouped-ticket-list">
-
-          @for (ticket of group.roundTripTickets; track ticket.purchaseInvoiceItemId) {
+            @for (ticket of group.roundTripTickets; track ticket.purchaseInvoiceItemId) {
 
             <article class="grouped-ticket-card round-trip-card">
 
@@ -655,43 +614,33 @@
 
 
                 @if (authService.isLoggedIn()) {
-                  <div class="compact-price">
-                    <small>PRICE</small>
-                    <strong>{{ ticket.sellingPrice | number:'1.0-2' }}</strong>
-                    <span>USD / passenger</span>
-                  </div>
+                <div class="compact-price">
+                  <small>PRICE</small>
+                  <strong>{{ ticket.sellingPrice | number:'1.0-2' }}</strong>
+                  <span>Per / Passenger</span>
+                </div>
                 }
 
 
                 <div class="compact-ticket-actions">
 
                   @if (authService.isLoggedIn()) {
-                    <button
-                      type="button"
-                      class="compact-book-btn"
-                      (click)="openBookingForm(ticket)">
-                      Book
-                    </button>
+                  <button type="button" class="compact-book-btn" (click)="openBookingForm(ticket)">
+                    Book
+                  </button>
                   } @else {
-                    <button
-                      type="button"
-                      class="compact-book-btn"
-                      (click)="seeTicketDetails(ticket)">
-                      Details
-                    </button>
+                  <button type="button" class="compact-book-btn" (click)="seeTicketDetails(ticket)">
+                    Details
+                  </button>
                   }
 
-                  <button
-                    type="button"
-                    class="expand-ticket-btn"
+                  <button type="button" class="expand-ticket-btn"
                     [class.expanded]="isTicketExpanded(ticket.purchaseInvoiceItemId)"
                     [attr.aria-expanded]="isTicketExpanded(ticket.purchaseInvoiceItemId)"
                     [attr.aria-label]="isTicketExpanded(ticket.purchaseInvoiceItemId) ? 'Hide ticket details' : 'Show ticket details'"
                     (click)="toggleTicketDetails(ticket.purchaseInvoiceItemId)">
 
-                    <i
-                      class="fa"
-                      [class.fa-chevron-down]="!isTicketExpanded(ticket.purchaseInvoiceItemId)"
+                    <i class="fa" [class.fa-chevron-down]="!isTicketExpanded(ticket.purchaseInvoiceItemId)"
                       [class.fa-chevron-up]="isTicketExpanded(ticket.purchaseInvoiceItemId)">
                     </i>
 
@@ -705,277 +654,277 @@
               <!-- EXPANDABLE ROUND-TRIP DETAILS -->
               @if (isTicketExpanded(ticket.purchaseInvoiceItemId)) {
 
-                <div class="expanded-ticket-details">
+              <div class="expanded-ticket-details">
 
-                  <div class="expanded-details-heading">
-                    <div>
-                      <span>COMPLETE ITINERARY</span>
-                      <h4>Outbound and return flights</h4>
-                    </div>
-
-                    <span class="journey-type-pill round-trip-pill">
-                      <i class="fa fa-exchange"></i>
-                      Round trip
-                    </span>
+                <div class="expanded-details-heading">
+                  <div>
+                    <span>COMPLETE ITINERARY</span>
+                    <h4>Outbound and return flights</h4>
                   </div>
 
+                  <span class="journey-type-pill round-trip-pill">
+                    <i class="fa fa-exchange"></i>
+                    Round trip
+                  </span>
+                </div>
 
-                  <!-- OUTBOUND -->
-                  <div class="itinerary-leg">
 
-                    <div class="itinerary-leg-heading">
-                      <span class="itinerary-leg-icon">
-                        <i class="fa fa-plane"></i>
-                      </span>
+                <!-- OUTBOUND -->
+                <div class="itinerary-leg">
+
+                  <div class="itinerary-leg-heading">
+                    <span class="itinerary-leg-icon">
+                      <i class="fa fa-plane"></i>
+                    </span>
+
+                    <div>
+                      <h5>Outbound journey</h5>
+                      <p>{{ ticket.airlineName }}</p>
+                    </div>
+                  </div>
+
+                  <div class="expanded-flight-overview">
+
+                    <div class="expanded-airport">
+                      <span>DEPARTURE</span>
+                      <strong>{{ ticket.fromAirport }}</strong>
+                      <small>{{ ticket.fromCountry }}</small>
+                      <b>{{ ticket.departureDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
+                    </div>
+
+                    <div class="expanded-flight-connector">
+                      <i class="fa fa-plane"></i>
+                      <span>{{ getStopLabel(ticket.stops) }}</span>
+                    </div>
+
+                    <div class="expanded-airport">
+                      <span>ARRIVAL</span>
+                      <strong>{{ ticket.toAirport }}</strong>
+                      <small>{{ ticket.toCountry }}</small>
+                      <b>{{ ticket.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
+                    </div>
+
+                  </div>
+
+                  @if (ticket.stops?.length) {
+                  <div class="expanded-stops-list">
+
+                    @for (stop of ticket.stops; track stop.stopNumber) {
+
+                    <div class="expanded-stop-row">
+                      <span class="expanded-stop-number">{{ stop.stopNumber }}</span>
 
                       <div>
-                        <h5>Outbound journey</h5>
-                        <p>{{ ticket.airlineName }}</p>
-                      </div>
-                    </div>
+                        <strong>{{ stop.stopAirport || 'Airport not specified' }}</strong>
 
-                    <div class="expanded-flight-overview">
-
-                      <div class="expanded-airport">
-                        <span>DEPARTURE</span>
-                        <strong>{{ ticket.fromAirport }}</strong>
-                        <small>{{ ticket.fromCountry }}</small>
-                        <b>{{ ticket.departureDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
-                      </div>
-
-                      <div class="expanded-flight-connector">
-                        <i class="fa fa-plane"></i>
-                        <span>{{ getStopLabel(ticket.stops) }}</span>
-                      </div>
-
-                      <div class="expanded-airport">
-                        <span>ARRIVAL</span>
-                        <strong>{{ ticket.toAirport }}</strong>
-                        <small>{{ ticket.toCountry }}</small>
-                        <b>{{ ticket.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}</b>
-                      </div>
-
-                    </div>
-
-                    @if (ticket.stops?.length) {
-                      <div class="expanded-stops-list">
-
-                        @for (stop of ticket.stops; track stop.stopNumber) {
-
-                          <div class="expanded-stop-row">
-                            <span class="expanded-stop-number">{{ stop.stopNumber }}</span>
-
-                            <div>
-                              <strong>{{ stop.stopAirport || 'Airport not specified' }}</strong>
-
-                              @if (stop.arrivalDateTime) {
-                                <small>
-                                  Arrival:
-                                  {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                </small>
-                              }
-
-                              @if (stop.departureDateTime) {
-                                <small>
-                                  Departure:
-                                  {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                </small>
-                              }
-                            </div>
-                          </div>
-
+                        @if (stop.arrivalDateTime) {
+                        <small>
+                          Arrival:
+                          {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
+                        </small>
                         }
 
+                        @if (stop.departureDateTime) {
+                        <small>
+                          Departure:
+                          {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
+                        </small>
+                        }
                       </div>
+                    </div>
+
+                    }
+
+                  </div>
+                  }
+
+                </div>
+
+
+                <!-- RETURN -->
+                @if (ticket.returnFlightDetails; as returnFlight) {
+
+                <div class="itinerary-leg return-itinerary-leg">
+
+                  <div class="itinerary-leg-heading">
+                    <span class="itinerary-leg-icon return-leg-icon">
+                      <i class="fa fa-exchange"></i>
+                    </span>
+
+                    <div>
+                      <h5>Return journey</h5>
+                      <p>{{ returnFlight.returnAirline || 'Return airline' }}</p>
+                    </div>
+
+                    @if (returnFlight.returnFlightRoute) {
+                    <span class="return-route-type">
+                      {{ returnFlight.returnFlightRoute }}
+                    </span>
                     }
 
                   </div>
 
+                  <div class="expanded-flight-overview">
 
-                  <!-- RETURN -->
-                  @if (ticket.returnFlightDetails; as returnFlight) {
-
-                    <div class="itinerary-leg return-itinerary-leg">
-
-                      <div class="itinerary-leg-heading">
-                        <span class="itinerary-leg-icon return-leg-icon">
-                          <i class="fa fa-exchange"></i>
-                        </span>
-
-                        <div>
-                          <h5>Return journey</h5>
-                          <p>{{ returnFlight.returnAirline || 'Return airline' }}</p>
-                        </div>
-
-                        @if (returnFlight.returnFlightRoute) {
-                          <span class="return-route-type">
-                            {{ returnFlight.returnFlightRoute }}
-                          </span>
-                        }
-
-                      </div>
-
-                      <div class="expanded-flight-overview">
-
-                        <div class="expanded-airport">
-                          <span>RETURN DEPARTURE</span>
-                          <strong>{{ returnFlight.returnFromAirport || '—' }}</strong>
-                          <b>
-                            {{
-                              returnFlight.returnDepartureDateTime
-                                ? (returnFlight.returnDepartureDateTime | date:'dd MMM yyyy, h:mm a')
-                                : 'Date not available'
-                            }}
-                          </b>
-                        </div>
-
-                        <div class="expanded-flight-connector return-connector">
-                          <i class="fa fa-plane"></i>
-                          <span>{{ getStopLabel(ticket.returnStops) }}</span>
-                        </div>
-
-                        <div class="expanded-airport">
-                          <span>RETURN ARRIVAL</span>
-                          <strong>{{ returnFlight.returnToAirport || '—' }}</strong>
-                          <b>
-                            {{
-                              returnFlight.returnArrivalDateTime
-                                ? (returnFlight.returnArrivalDateTime | date:'dd MMM yyyy, h:mm a')
-                                : 'Date not available'
-                            }}
-                          </b>
-                        </div>
-
-                      </div>
-
-
-                      @if (ticket.returnStops?.length) {
-
-                        <div class="expanded-stops-section">
-                          <h5>
-                            <i class="fa fa-map-marker"></i>
-                            Return connecting stops ({{ ticket.returnStops.length }})
-                          </h5>
-
-                          <div class="expanded-stops-list">
-
-                            @for (stop of ticket.returnStops; track $index) {
-
-                              <div class="expanded-stop-row">
-
-                                <span class="expanded-stop-number">
-                                  {{ stop.stopNumber ?? $index + 1 }}
-                                </span>
-
-                                <div>
-                                  <strong>{{ stop.airportName || 'Airport not specified' }}</strong>
-
-                                  @if (stop.arrivalDateTime) {
-                                    <small>
-                                      Arrival:
-                                      {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                    </small>
-                                  }
-
-                                  @if (stop.departureDateTime) {
-                                    <small>
-                                      Departure:
-                                      {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
-                                    </small>
-                                  }
-                                </div>
-
-                              </div>
-
-                            }
-
-                          </div>
-                        </div>
-
-                      } @else {
-
-                        <div class="direct-flight-note">
-                          <i class="fa fa-check-circle"></i>
-                          No return connecting stops listed.
-                        </div>
-
-                      }
-
+                    <div class="expanded-airport">
+                      <span>RETURN DEPARTURE</span>
+                      <strong>{{ returnFlight.returnFromAirport || '—' }}</strong>
+                      <b>
+                        {{
+                        returnFlight.returnDepartureDateTime
+                        ? (returnFlight.returnDepartureDateTime | date:'dd MMM yyyy, h:mm a')
+                        : 'Date not available'
+                        }}
+                      </b>
                     </div>
 
-                  }
-
-
-                  <!-- ROUND-TRIP BAGGAGE AND AVAILABILITY -->
-                  <div class="expanded-information-grid">
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-ticket"></i>
-                      <div>
-                        <span>Available tickets</span>
-                        <strong>{{ ticket.availableQuantity }}</strong>
-                      </div>
+                    <div class="expanded-flight-connector return-connector">
+                      <i class="fa fa-plane"></i>
+                      <span>{{ getStopLabel(ticket.returnStops) }}</span>
                     </div>
 
-                    <div class="expanded-info-item">
-                      <i class="fa fa-calendar"></i>
-                      <div>
-                        <span>Valid until</span>
-                        <strong>{{ ticket.validUntil | date:'dd MMM yyyy' }}</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-suitcase"></i>
-                      <div>
-                        <span>Checked baggage</span>
-                        <strong>{{ ticket.checkedBaggageKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-briefcase"></i>
-                      <div>
-                        <span>Hand baggage</span>
-                        <strong>{{ ticket.handBaggageKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-shopping-bag"></i>
-                      <div>
-                        <span>Personal item</span>
-                        <strong>{{ ticket.personalItemKg ?? 0 }} kg</strong>
-                      </div>
-                    </div>
-
-                    <div class="expanded-info-item">
-                      <i class="fa fa-building"></i>
-                      <div>
-                        <span>Branch</span>
-                        <strong>{{ ticket.branchName || '—' }}</strong>
-                      </div>
+                    <div class="expanded-airport">
+                      <span>RETURN ARRIVAL</span>
+                      <strong>{{ returnFlight.returnToAirport || '—' }}</strong>
+                      <b>
+                        {{
+                        returnFlight.returnArrivalDateTime
+                        ? (returnFlight.returnArrivalDateTime | date:'dd MMM yyyy, h:mm a')
+                        : 'Date not available'
+                        }}
+                      </b>
                     </div>
 
                   </div>
 
+
+                  @if (ticket.returnStops?.length) {
+
+                  <div class="expanded-stops-section">
+                    <h5>
+                      <i class="fa fa-map-marker"></i>
+                      Return connecting stops ({{ ticket.returnStops.length }})
+                    </h5>
+
+                    <div class="expanded-stops-list">
+
+                      @for (stop of ticket.returnStops; track $index) {
+
+                      <div class="expanded-stop-row">
+
+                        <span class="expanded-stop-number">
+                          {{ stop.stopNumber ?? $index + 1 }}
+                        </span>
+
+                        <div>
+                          <strong>{{ stop.airportName || 'Airport not specified' }}</strong>
+
+                          @if (stop.arrivalDateTime) {
+                          <small>
+                            Arrival:
+                            {{ stop.arrivalDateTime | date:'dd MMM yyyy, h:mm a' }}
+                          </small>
+                          }
+
+                          @if (stop.departureDateTime) {
+                          <small>
+                            Departure:
+                            {{ stop.departureDateTime | date:'dd MMM yyyy, h:mm a' }}
+                          </small>
+                          }
+                        </div>
+
+                      </div>
+
+                      }
+
+                    </div>
+                  </div>
+
+                  } @else {
+
+                  <div class="direct-flight-note">
+                    <i class="fa fa-check-circle"></i>
+                    No return connecting stops listed.
+                  </div>
+
+                  }
+
                 </div>
+
+                }
+
+
+                <!-- ROUND-TRIP BAGGAGE AND AVAILABILITY -->
+                <div class="expanded-information-grid">
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-ticket"></i>
+                    <div>
+                      <span>Available tickets</span>
+                      <strong>{{ ticket.availableQuantity }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-calendar"></i>
+                    <div>
+                      <span>Valid until</span>
+                      <strong>{{ ticket.validUntil | date:'dd MMM yyyy' }}</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-suitcase"></i>
+                    <div>
+                      <span>Checked baggage</span>
+                      <strong>{{ ticket.checkedBaggageKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-briefcase"></i>
+                    <div>
+                      <span>Hand baggage</span>
+                      <strong>{{ ticket.handBaggageKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-shopping-bag"></i>
+                    <div>
+                      <span>Personal item</span>
+                      <strong>{{ ticket.personalItemKg ?? 0 }} kg</strong>
+                    </div>
+                  </div>
+
+                  <div class="expanded-info-item">
+                    <i class="fa fa-building"></i>
+                    <div>
+                      <span>Branch</span>
+                      <strong>{{ ticket.branchName || '—' }}</strong>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
 
               }
 
             </article>
 
+            }
+
+          </div>
+
           }
 
-        </div>
+        </section>
 
-      }
+        }
 
-    </section>
-
-  }
-
-</div>
+      </div>
 
 
 
@@ -1116,11 +1065,16 @@
           }
         </span>
 
+        <!-- Passenger Ticket Prices -->
+
+
         <div>
           <strong>Passenger</strong>
           <small>Basic Information</small>
         </div>
       </div>
+
+
 
 
       <div class="step-line"></div>
@@ -1157,6 +1111,50 @@
       </div>
 
     </div>
+
+
+
+
+
+    <!-- PASSENGER PRICE SUMMARY -->
+    @if (selectedTicket?.passengerTicketPricesList?.length) {
+
+    <div class="passenger-prices-section">
+
+      <div class="passenger-prices-grid">
+
+        @for (
+        passengerPrice of selectedTicket.passengerTicketPricesList;
+        track passengerPrice.passengerTypeId
+        ) {
+
+        <div class="passenger-price-card">
+
+          <div class="passenger-number">
+            {{ passengerPrice.passengerTypeId }}
+          </div>
+
+          <div class="passenger-price-info">
+
+            <span>
+              {{ passengerPrice.passengerTypeName }}
+            </span>
+
+            <strong>
+              {{ passengerPrice.price | currency:'PKR ':'symbol':'1.0-2' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    }
 
 
     <!-- ==========================================================

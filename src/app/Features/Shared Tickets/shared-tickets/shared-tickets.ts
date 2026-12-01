@@ -1149,4 +1149,25 @@ SHAH TRAVELING AGENCY
 
 
 
+
+
+
+
+
+
+
+
+
+
+  get passengerPrices() {
+    return this.selectedTicket?.passengerTicketPricesList ?? [];
+  }
+  getPassengerPrice(passengerTypeId: number): number {
+    const passengerPrice = this.passengerPrices.find(
+      x => Number(x.passengerTypeId) === Number(passengerTypeId)
+    );
+
+    return passengerPrice?.price ?? 0;
+  }
+
 }

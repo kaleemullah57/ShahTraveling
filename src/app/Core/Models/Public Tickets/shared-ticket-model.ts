@@ -33,6 +33,9 @@ export interface SharedTicketModel {
   // Return flight stops
   returnStopsJSON?: string | null;
   returnStops: SharedTicketReturnStop[];
+
+  passengerTicketPrices: string | null;
+  passengerTicketPricesList: PassengerTicketPrice[];
 }
 
 export interface SharedTicketStop {
@@ -92,4 +95,12 @@ export interface TicketCountryGroup {
   toCountry: string;
   oneWayTickets: SharedTicketModel[];
   roundTripTickets: SharedTicketModel[];
+}
+
+
+export interface PassengerTicketPrice {
+  sharedTicketPassengerPriceId: number;
+  passengerTypeId: number;
+  passengerTypeName: string;
+  price: number;
 }
