@@ -73,8 +73,8 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
     },
     {
       key: 'bookingStatus',
-      label: 'Status',
-      type: 'status'
+      label: 'bookingStatus',
+      type: 'text'
     },
     {
       key: 'createdDate',
@@ -436,11 +436,6 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
   approvePassenger(
     passenger: PendingHoldBookingPassenger
   ): void {
-
-    console.log('APPROVE BUTTON CLICKED');
-    console.log('Passenger:', passenger);
-    console.log('BookingPassengerId:', passenger?.bookingPassengerId);
-
     if (!passenger?.bookingPassengerId) {
       console.error('Invalid BookingPassengerId');
       return;
@@ -448,33 +443,24 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
 
     this.selectedApprovalPassenger = passenger;
     this.showApproveModal = true;
-
-    console.log('Approve modal:', this.showApproveModal);
-
     this.cdr.detectChanges();
   }
 
 
   closeApproveModal(): void {
-
     if (this.isApproving) {
       return;
     }
-
     this.showApproveModal = false;
     this.selectedApprovalPassenger = null;
   }
-
-
   confirmApprovePassenger(): void {
-
     if (
       !this.selectedApprovalPassenger ||
       !this.selectedApprovalPassenger.bookingPassengerId
     ) {
       return;
     }
-
     const passenger = this.selectedApprovalPassenger;
 
     this.isApproving = true;
@@ -484,26 +470,17 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
       .subscribe({
 
         next: (response: ConfirmHeldTicketResponse) => {
-
-          console.log('CONFIRM APPROVAL RESPONSE:', response);
-
           if (response?.status && response.data) {
 
-            // Update current passenger immediately
-            passenger.bookingStatusId =
-              response.data.bookingStatusId;
+            passenger.bookingStatusId =              response.data.bookingStatusId;
 
-            passenger.bookingStatus =
-              response.data.bookingStatus;
+            passenger.bookingStatus =              response.data.bookingStatus;
 
-            passenger.approvedDate =
-              response.data.approvedDate;
+            passenger.approvedDate =              response.data.approvedDate;
 
-            passenger.approvedById =
-              response.data.approvedById;
+            passenger.approvedById =              response.data.approvedById;
 
-            passenger.approvedBy =
-              response.data.approvedBy;
+            passenger.approvedBy =              response.data.approvedBy;
 
 
             // Update parent booking
@@ -512,37 +489,19 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
               this.selectedBooking.bookingId ===
               response.data.bookingId
             ) {
+              this.selectedBooking.bookingStatusId =                response.data.bookingStatusId;
 
-              this.selectedBooking.bookingStatusId =
-                response.data.bookingStatusId;
-
-              this.selectedBooking.bookingStatus =
-                response.data.bookingStatus;
+              this.selectedBooking.bookingStatus =                response.data.bookingStatus;
             }
-
-
-            // CLOSE POPUP IMMEDIATELY
             this.showApproveModal = false;
             this.selectedApprovalPassenger = null;
             this.isApproving = false;
-
             this.cdr.detectChanges();
-
-
-            // Refresh table AFTER popup is already closed
             this.getPendingHoldConfirmBookings();
 
             return;
           }
-
-
           this.isApproving = false;
-
-          console.error(
-            'Confirm ticket failed:',
-            response?.message
-          );
-
           this.cdr.detectChanges();
         },
 
@@ -629,15 +588,6 @@ export class PendingHoldConfirmBookingsComponent implements OnInit {
         return;
       }
     }
-
-    // ==========================================
-    // DEFAULT
-    // ==========================================
-
-    console.log(
-      'No action configured for notification:',
-      notification
-    );
   }
 
 

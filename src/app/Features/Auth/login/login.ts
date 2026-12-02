@@ -133,20 +133,20 @@ export class Login {
 
 
         error: (error) => {
-  this.loading = false;
+          this.loading = false;
 
-  const message =
-    error?.error?.message ||
-    error?.error?.Message ||
-    'Email or Password Incorrect';
+          const message =
+            error?.error?.message ||
+            error?.error?.Message ||
+            'Email or Password Incorrect';
 
-  this.errorMessage = message;
+          this.errorMessage = message;
 
-  this.notification.error(message);
+          this.notification.error(message);
 
-  this.loginForm.enable();
-  this.cdr.detectChanges();
-}
+          this.loginForm.enable();
+          this.cdr.detectChanges();
+        }
 
       });
   }

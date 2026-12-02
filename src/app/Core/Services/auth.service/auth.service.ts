@@ -1,7 +1,7 @@
+import { BehaviorSubject } from 'rxjs';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {
-  BehaviorSubject,
   Observable
 } from 'rxjs';
 
@@ -33,37 +33,17 @@ interface JwtPayload {
 })
 export class AuthService {
 
-  private readonly http =
-    inject(HttpClient);
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/Auth`;
 
-  private readonly apiUrl =
-    `${environment.apiUrl}/Auth`;
+  private readonly loginStateSubject =  new BehaviorSubject<boolean>(this.isLoggedIn());
 
+readonly isLoggedIn$ = this.loginStateSubject.asObservable();
 
-  // ==========================================
-  // LOGIN STATE
-  // ==========================================
-
-  private readonly loginStateSubject =
-    new BehaviorSubject<boolean>(
-      !!localStorage.getItem('token')
-    );
-
-  readonly isLoggedIn$ =
-    this.loginStateSubject.asObservable();
-
-
-  // ==========================================
-  // CURRENT USER STATE
-  // ==========================================
-
-  private readonly userSubject =
-    new BehaviorSubject<User | null>(
-      this.getCurrentUser()
-    );
-
-  readonly user$ =
-    this.userSubject.asObservable();
+  private readonly userSubject = new BehaviorSubject<User | null>(this.getCurrentUser());
+  readonly user$ = this.userSubject.asObservable();
+  private userNameSubject = new BehaviorSubject<string>(this.getUserName());
+  readonly userName$ = this.userNameSubject.asObservable();
 
 
   // ==========================================
@@ -85,25 +65,18 @@ export class AuthService {
   // SAVE LOGIN
   // ==========================================
 
-  saveLogin(user: User): void {
+saveLogin(user: User): void {
 
-    localStorage.setItem(
-      'token',
-      user.token
-    );
+  localStorage.setItem('token', user.token);
+  localStorage.setItem('user', JSON.stringify(user));
 
-    localStorage.setItem(
-      'user',
-      JSON.stringify(user)
-    );
+  this.userSubject.next(user);
 
-    // IMPORTANT:
-    // Notify Header immediately
-    this.userSubject.next(user);
+  this.userNameSubject.next(user.userName || '');
 
-    // Notify login state
-    this.loginStateSubject.next(true);
-  }
+  this.loginStateSubject.next(this.isLoggedIn());
+
+}
 
 
   // ==========================================
@@ -122,10 +95,31 @@ export class AuthService {
   // IS LOGGED IN
   // ==========================================
 
-  isLoggedIn(): boolean {
+isLoggedIn(): boolean {
 
-    return !!this.getToken();
+  const token = this.getToken();
+
+  if (!token) {
+    return false;
   }
+
+  const decodedToken = this.getDecodedToken();
+
+  if (!decodedToken) {
+    return false;
+  }
+
+  // Check JWT expiration
+  if (decodedToken.exp) {
+    const currentTime = Math.floor(Date.now() / 1000);
+
+    if (decodedToken.exp <= currentTime) {
+      return false;
+    }
+  }
+
+  return true;
+}
 
 
   // ==========================================
@@ -160,24 +154,16 @@ export class AuthService {
   // ==========================================
   // LOGOUT
   // ==========================================
+ logout(): void {
 
-  logout(): void {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
 
-    localStorage.removeItem(
-      'token'
-    );
+  this.userSubject.next(null);
+  this.userNameSubject.next('');
+  this.loginStateSubject.next(false);
 
-    localStorage.removeItem(
-      'user'
-    );
-
-    // IMPORTANT:
-    // Notify Header immediately
-    this.userSubject.next(null);
-
-    // Notify login state
-    this.loginStateSubject.next(false);
-  }
+}
 
 
   // ==========================================

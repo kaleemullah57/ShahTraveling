@@ -56,7 +56,7 @@ export class AdminDashboard implements OnInit {
         title: 'Total Bookings',
         value: this.dashboardStatistics.totalBookings,
         change: '',
-        icon: 'fa-solid fa-calendar-check'
+        icon: 'fa-solid fa-plane-departure'
       },
       {
         title: 'Confirmed Bookings',

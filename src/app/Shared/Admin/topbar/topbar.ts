@@ -1,34 +1,67 @@
-import { Component, EventEmitter, inject, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Output,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { Router, RouterLink } from '@angular/router';
+
+import { Subject, takeUntil } from 'rxjs';
 
 import { AuthService } from '../../../Core/Services/auth.service/auth.service';
 import { Button } from '../../components/button/button';
 
+
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [
-    RouterLink,
-    Button
-  ],
+  imports: [],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss'
 })
-export class Topbar {
+export class Topbar implements OnInit, OnDestroy {
 
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-
-  @Output()
-  menuToggle = new EventEmitter<void>();
+  private destroy$ = new Subject<void>();
+  private readonly cdr = inject(ChangeDetectorRef);
+  @Output() menuToggle = new EventEmitter<void>();
 
   profileOpen = false;
   notificationOpen = false;
 
   userName = '';
+  userType = '';
 
-  constructor() {
-    this.userName = this.authService.getUserName();
+ngOnInit(): void {
+
+  console.log('Topbar initialized');
+
+  console.log('Login status:', this.authService.isLoggedIn());
+
+  this.authService.userName$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((name: string) => {
+
+      console.log('Topbar username received:', name);
+
+      this.userName = name || 'Admin';
+
+      this.cdr.detectChanges();
+
+    });
+
+}
+
+  ngOnDestroy(): void {
+
+    this.destroy$.next();
+    this.destroy$.complete();
+
   }
 
   toggleMenu(): void {
@@ -51,10 +84,13 @@ export class Topbar {
   }
 
   logout(): void {
+
     this.profileOpen = false;
 
     this.authService.logout();
 
     this.router.navigate(['/']);
+
   }
+
 }
