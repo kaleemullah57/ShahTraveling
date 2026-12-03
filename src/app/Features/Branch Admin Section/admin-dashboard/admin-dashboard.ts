@@ -3,7 +3,8 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
-  OnInit
+  OnInit,
+  signal
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -14,6 +15,9 @@ import { Topbar } from '../../../Shared/Admin/topbar/topbar';
 
 import { BranchAdminService } from '../Admin Services/Admin Global Services/branch-admin-service';
 import { AuthService } from '../../../Core/Services/auth.service/auth.service';
+import { BranchPaymentStatisticsModel, MonthlyPaymentStatisticsModel } from '../Admin Models/Branch Admin Statistics Models/branch-admin-statistics';
+import { NotificationComponent } from '../../../Shared/components/toast Message/notification-component/notification-component';
+import { errorInterceptor } from '../../../Core/Interceptors/error-interceptor';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -72,14 +76,14 @@ export class AdminDashboard implements OnInit {
         icon: 'fa-solid fa-ban'
       },
       {
-        title: 'Cancelled Bookings Customer',
+        title: 'Cancelled Bookings By Customer',
         value:
           this.dashboardStatistics.total_CancelledBy_Customer,
         change: '',
         icon: 'fa-solid fa-ban'
       },
       {
-        title: 'Expired Bookings',
+        title: 'System Expired Bookings',
         value: this.dashboardStatistics.total_Expired,
         change: '',
         icon: 'fa-solid fa-clock'
@@ -105,6 +109,7 @@ export class AdminDashboard implements OnInit {
 
     // Load dashboard statistics
     this.getBranchDashboardStatistics();
+    this.getBranchPaymentStatistics();
   }
 
   toggleSidebar(): void {
@@ -165,4 +170,106 @@ export class AdminDashboard implements OnInit {
         }
       });
   }
+
+
+
+
+
+
+
+  // Get Monthly Statistics
+  overallStatistics = signal<BranchPaymentStatisticsModel>({
+    totalBookingAmount: 0,
+    totalPaid: 0,
+    pendingAmount: 0
+  });
+  monthlyStatistics = signal<MonthlyPaymentStatisticsModel[]>([]);
+  isLoading = signal<boolean>(false);
+
+  getBranchPaymentStatistics(): void {
+    if (this.isLoading()) return;
+
+    this.isLoading.set(true);
+
+    this.branchAdminService.getBranchPaymentStatistics().subscribe({
+
+      next: (response) => {
+
+        if (response.success && response.data) {
+
+          this.overallStatistics.set(
+            response.data.overallStatistics
+          );
+
+          this.monthlyStatistics.set(
+            response.data.monthlyStatistics ?? []
+          );
+
+        } else {
+          console.error('Payment statistics not found:', response.message);
+        }
+
+        this.isLoading.set(false);
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        this.isLoading.set(false);
+
+        console.error(
+          'Payment Statistics API Error:',
+          error
+        );
+
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // Maximum booking amount for chart scaling
+get maxMonthlyAmount(): number {
+
+  const values = this.monthlyStatistics().map(
+    x => x.totalBookingAmount || 0
+  );
+
+  return Math.max(...values, 1);
+}
+
+// Total bar height
+getTotalHeight(item: MonthlyPaymentStatisticsModel): number {
+
+  return (item.totalBookingAmount / this.maxMonthlyAmount) * 100;
+}
+
+// Paid percentage inside the bar
+getPaidHeight(item: MonthlyPaymentStatisticsModel): number {
+
+  if (!item.totalBookingAmount) return 0;
+
+  return (item.totalPaid / item.totalBookingAmount) * 100;
+}
+
+// Pending percentage inside the bar
+getPendingHeight(item: MonthlyPaymentStatisticsModel): number {
+
+  if (!item.totalBookingAmount) return 0;
+
+  return (item.pendingAmount / item.totalBookingAmount) * 100;
+}
+
+// Month and year label
+getMonthLabel(item: MonthlyPaymentStatisticsModel): string {
+  return `${item.monthName.substring(0, 3)} ${item.year}`;
+}
+
+// Currency formatting
+formatAmount(amount: number): string {
+  return new Intl.NumberFormat('en-PK', {
+    style: 'currency',
+    currency: 'PKR',
+    maximumFractionDigits: 0
+  }).format(amount || 0);
+}
 }

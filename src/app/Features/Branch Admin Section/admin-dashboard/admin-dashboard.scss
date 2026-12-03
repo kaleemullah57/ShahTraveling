@@ -1397,3 +1397,337 @@ app-topbar {
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   FINANCIAL OVERVIEW
+========================================= */
+
+.revenue-card {
+  overflow: visible !important;
+}
+
+.revenue-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.revenue-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    color: #84918e;
+    font-size: 13px;
+  }
+
+  strong {
+    color: #173b35;
+    font-size: 27px;
+    font-weight: 700;
+  }
+}
+
+.revenue-details {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.revenue-detail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  .detail-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  small {
+    color: #84918e;
+    font-size: 12px;
+  }
+
+  strong {
+    font-size: 14px;
+    color: #263d37;
+  }
+}
+
+.paid-detail .detail-dot {
+  background: #0f6045;
+}
+
+.pending-detail .detail-dot {
+  background: #e6a23c;
+}
+
+/* Chart */
+
+.revenue-card .chart-container {
+  overflow: visible;
+  min-height: 280px;
+  display: flex;
+  gap: 15px;
+  padding-top: 15px;
+}
+
+.revenue-card .chart-area {
+  flex: 1;
+  min-width: 0;
+  height: 250px;
+  position: relative;
+  overflow: visible;
+}
+
+.revenue-card .chart-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 220px;
+  color: #98a39f;
+  font-size: 11px;
+  padding-bottom: 20px;
+}
+
+.revenue-card .chart-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed #e8eeeb;
+}
+
+.revenue-card .chart-grid-line:nth-child(1) {
+  top: 0;
+}
+
+.revenue-card .chart-grid-line:nth-child(2) {
+  top: 25%;
+}
+
+.revenue-card .chart-grid-line:nth-child(3) {
+  top: 50%;
+}
+
+.revenue-card .chart-grid-line:nth-child(4) {
+  top: 75%;
+}
+
+.revenue-card .chart-grid-line:nth-child(5) {
+  bottom: 30px;
+}
+
+.revenue-card .chart-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0 8px;
+  overflow: visible;
+}
+
+.revenue-card .chart-bar {
+  flex: 1;
+  min-width: 35px;
+  max-width: 65px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.revenue-card .bar-wrapper {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+}
+
+.revenue-card .bar-stack {
+  width: 28px;
+  max-width: 80%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px 6px 2px 2px;
+  overflow: visible;
+  position: relative;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.revenue-card .bar-stack:hover {
+  filter: brightness(1.08);
+}
+
+.revenue-card .bar-segment {
+  width: 100%;
+  transition: height 0.3s ease;
+}
+
+.revenue-card .paid-bar {
+  background: #0f6045;
+  border-radius: 6px 6px 0 0;
+}
+
+.revenue-card .pending-bar {
+  background: #e6a23c;
+  border-radius: 0 0 2px 2px;
+}
+
+/* Month labels */
+
+.revenue-card .chart-bar label {
+  position: absolute;
+  bottom: 0;
+  font-size: 10px;
+  color: #7e8c86;
+  white-space: nowrap;
+  transform: translateY(18px);
+}
+
+/* Hover Tooltip */
+
+.revenue-card .revenue-tooltip {
+  position: absolute;
+  display: none;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  background: #173b35;
+  color: white;
+  padding: 13px;
+  border-radius: 9px;
+  z-index: 100;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.revenue-card .bar-stack:hover .revenue-tooltip {
+  display: block;
+}
+
+.revenue-tooltip > strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.revenue-tooltip .tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.tooltip-row strong {
+  color: white;
+  white-space: nowrap;
+}
+
+.tooltip-paid {
+  color: #65d6a0;
+}
+
+.tooltip-pending {
+  color: #ffc46b;
+}
+
+/* Bottom Legend */
+
+.revenue-card .chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0ef;
+}
+
+.revenue-card .chart-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #718079;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.paid-dot {
+  background: #0f6045;
+}
+
+.pending-dot {
+  background: #e6a23c;
+}
+
+.chart-message {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  color: #84918e;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .revenue-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .revenue-card .chart-bars {
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .revenue-card .chart-bar {
+    min-width: 42px;
+  }
+}

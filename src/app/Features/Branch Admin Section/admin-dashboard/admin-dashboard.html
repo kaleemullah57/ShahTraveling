@@ -34,27 +34,27 @@
              WELCOME HERO
              ================================================= -->
 
-      
-<section class="welcome-section">
 
-  <!-- LEFT CONTENT -->
-  <div class="welcome-content">
+      <section class="welcome-section">
 
-    <div class="welcome-label">
-      BRANCH <span style="color:aqua"> {{branchName}} </span> ADMIN PANEL
-    </div>
+        <!-- LEFT CONTENT -->
+        <div class="welcome-content">
 
-    <h1>
-      Welcome 
-      <span>{{ userName }}</span> To <span> {{ branchName }} </span>
-    </h1>
+          <div class="welcome-label">
+            BRANCH <span style="color:aqua"> {{branchName}} </span> ADMIN PANEL
+          </div>
 
-    <p>
-      Manage your branch, bookings, customers,
-      destinations and travel services from one place.
-    </p>
+          <h1>
+            Welcome
+            <span>{{ userName }}</span> To <span> {{ branchName }} </span>
+          </h1>
 
-    <!-- <div class="welcome-actions">
+          <p>
+            Manage your branch, bookings, customers,
+            destinations and travel services from one place.
+          </p>
+
+          <!-- <div class="welcome-actions">
 
       <button type="button" class="primary-btn">
         <i class="fa-solid fa-plus"></i>
@@ -68,52 +68,52 @@
 
     </div> -->
 
-  </div>
+        </div>
 
-  <!-- RIGHT VISUAL -->
-  <div class="welcome-visual">
+        <!-- RIGHT VISUAL -->
+        <div class="welcome-visual">
 
-    <div class="orbit orbit-one"></div>
-    <div class="orbit orbit-two"></div>
-    <div class="orbit orbit-three"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
 
-    <div class="plane-icon">
-      <i class="fa-solid fa-plane"></i>
-    </div>
+          <div class="plane-icon">
+            <i class="fa-solid fa-plane"></i>
+          </div>
 
-    <div class="floating-card card-one">
-      <div class="floating-icon">
-        <i class="fa-solid fa-calendar-check"></i>
-      </div>
-      <div>
-        <strong>{{ dashboardStatistics.totalBookings }}</strong>
-        <span>Total Bookings</span>
-      </div>
-    </div>
+          <div class="floating-card card-one">
+            <div class="floating-icon">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <strong>{{ dashboardStatistics.totalBookings }}</strong>
+              <span>Total Bookings</span>
+            </div>
+          </div>
 
-    <div class="floating-card card-two">
-      <div class="floating-icon">
-        <i class="fa-solid fa-circle-check"></i>
-      </div>
-      <div>
-        <strong>{{ dashboardStatistics.total_Confirmed }}</strong>
-        <span>Confirmed</span>
-      </div>
-    </div>
+          <div class="floating-card card-two">
+            <div class="floating-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <strong>{{ dashboardStatistics.total_Confirmed }}</strong>
+              <span>Confirmed</span>
+            </div>
+          </div>
 
-    <div class="floating-card card-three">
-      <div class="floating-icon">
-        <i class="fa-solid fa-clock"></i>
-      </div>
-      <div>
-        <strong>{{ dashboardStatistics.total_Held }}</strong>
-        <span>On Hold</span>
-      </div>
-    </div>
+          <div class="floating-card card-three">
+            <div class="floating-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <strong>{{ dashboardStatistics.total_Held }}</strong>
+              <span>On Hold</span>
+            </div>
+          </div>
 
-  </div>
+        </div>
 
-</section>
+      </section>
 
 
 
@@ -168,65 +168,88 @@
           <div class="card-header">
 
             <div>
-
               <span class="card-label">
                 FINANCIAL OVERVIEW
               </span>
 
-              <h2>
-                Revenue Overview
-              </h2>
-
+              <h2>Revenue Overview</h2>
             </div>
 
-
             <button type="button" class="card-menu">
-
               <i class="fa-solid fa-ellipsis"></i>
-
             </button>
 
           </div>
 
+          <!-- Financial Summary -->
 
           <div class="revenue-summary">
 
-            <div>
+            <div class="revenue-main">
 
-              <span>
-                Total Revenue
-              </span>
+              <span>Total Booking Revenue</span>
 
               <strong>
-                $84,290
+                {{ formatAmount(overallStatistics().totalBookingAmount) }}
               </strong>
 
             </div>
 
+            <div class="revenue-details">
 
-            <div class="revenue-growth">
+              <div class="revenue-detail paid-detail">
+                <span class="detail-dot"></span>
 
-              <i class="fa-solid fa-arrow-up"></i>
+                <div>
+                  <small>Total Paid</small>
 
-              18.7%
+                  <strong>
+                    {{ formatAmount(overallStatistics().totalPaid) }}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="revenue-detail pending-detail">
+                <span class="detail-dot"></span>
+
+                <div>
+                  <small>Total Unpaid</small>
+
+                  <strong>
+                    {{ formatAmount(overallStatistics().pendingAmount) }}
+                  </strong>
+                </div>
+              </div>
 
             </div>
 
           </div>
 
+          <!-- Monthly Revenue Chart -->
 
           <div class="chart-container">
 
-            <div class="chart-y-axis">
+            @if (isLoading()) {
 
-              <span>$100k</span>
-              <span>$75k</span>
-              <span>$50k</span>
-              <span>$25k</span>
-              <span>$0</span>
-
+            <div class="chart-message">
+              Loading revenue statistics...
             </div>
 
+            } @else if (monthlyStatistics().length === 0) {
+
+            <div class="chart-message">
+              No monthly payment statistics available.
+            </div>
+
+            } @else {
+
+            <div class="chart-y-axis">
+              <span>100%</span>
+              <span>75%</span>
+              <span>50%</span>
+              <span>25%</span>
+              <span>0%</span>
+            </div>
 
             <div class="chart-area">
 
@@ -236,51 +259,112 @@
               <div class="chart-grid-line"></div>
               <div class="chart-grid-line"></div>
 
-
               <div class="chart-bars">
 
-                <div class="chart-bar">
-                  <span style="height: 45%"></span>
-                  <label>Jan</label>
-                </div>
+                @for (item of monthlyStatistics(); track item.year + '-' + item.monthNumber) {
 
                 <div class="chart-bar">
-                  <span style="height: 60%"></span>
-                  <label>Feb</label>
+
+                  <!-- Tooltip and stacked bar -->
+
+                  <div class="bar-wrapper">
+
+                    <div class="bar-stack" [style.height.%]="getTotalHeight(item)">
+
+                      <div class="bar-segment paid-bar" [style.height.%]="getPaidHeight(item)">
+                      </div>
+
+                      <div class="bar-segment pending-bar" [style.height.%]="getPendingHeight(item)">
+                      </div>
+
+                      <div class="revenue-tooltip">
+                        <strong>{{ item.monthName }} {{ item.year }}</strong>
+
+                        <div>
+                          Total Booking:
+                          {{ formatAmount(item.totalBookingAmount) }}
+                        </div>
+
+                        <div>
+                          Paid:
+                          {{ formatAmount(item.totalPaid) }}
+                        </div>
+
+                        <div>
+                          Unpaid:
+                          {{ formatAmount(item.pendingAmount) }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Hover Tooltip -->
+
+                    <div class="revenue-tooltip">
+
+                      <strong>
+                        {{ getMonthLabel(item) }}
+                      </strong>
+
+                      <div class="tooltip-row">
+                        <span>Total Booking</span>
+                        <strong>
+                          {{ formatAmount(item.totalBookingAmount) }}
+                        </strong>
+                      </div>
+
+                      <div class="tooltip-row">
+                        <span class="tooltip-paid">● Paid</span>
+                        <strong>
+                          {{ formatAmount(item.totalPaid) }}
+                        </strong>
+                      </div>
+
+                      <div class="tooltip-row">
+                        <span class="tooltip-pending">● Unpaid</span>
+                        <strong>
+                          {{ formatAmount(item.pendingAmount) }}
+                        </strong>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <!-- Month at bottom -->
+
+                  <label>
+                    {{ getMonthLabel(item) }}
+                  </label>
+
                 </div>
 
-                <div class="chart-bar">
-                  <span style="height: 52%"></span>
-                  <label>Mar</label>
-                </div>
-
-                <div class="chart-bar">
-                  <span style="height: 72%"></span>
-                  <label>Apr</label>
-                </div>
-
-                <div class="chart-bar">
-                  <span style="height: 65%"></span>
-                  <label>May</label>
-                </div>
-
-                <div class="chart-bar">
-                  <span style="height: 82%"></span>
-                  <label>Jun</label>
-                </div>
-
-                <div class="chart-bar">
-                  <span style="height: 90%"></span>
-                  <label>Jul</label>
-                </div>
-
-                <div class="chart-bar">
-                  <span style="height: 78%"></span>
-                  <label>Aug</label>
-                </div>
+                }
 
               </div>
 
+            </div>
+
+            }
+
+          </div>
+
+          <!-- Bottom Legend -->
+
+          <div class="chart-legend">
+
+            <div>
+              <span class="legend-dot paid-dot"></span>
+              Paid Amount
+            </div>
+
+            <div>
+              <span class="legend-dot pending-dot"></span>
+              Unpaid Amount
+            </div>
+
+            <div>
+              <span class="legend-dot total-dot"></span>
+              Month / Year
             </div>
 
           </div>
