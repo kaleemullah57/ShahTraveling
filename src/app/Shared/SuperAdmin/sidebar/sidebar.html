@@ -83,7 +83,7 @@
         <i class="fa fa-users"></i>
 
         <span>
-          Register Users
+          Users
         </span>
 
       </a>
@@ -156,11 +156,7 @@
         <!-- CITIES -->
 
         <!-- CITIES -->
-        <a
-          routerLink="/SuperAdminDashboard/city"
-          routerLinkActive="active"
-          class="navigation-subitem"
-          title="Cities"
+        <a routerLink="/SuperAdminDashboard/city" routerLinkActive="active" class="navigation-subitem" title="Cities"
           (click)="closeOnNavigation()">
 
           <i class="fa fa-map-marker"></i>
@@ -172,24 +168,15 @@
 
       }
 
-
-      <a routerLink="/SuperAdminDashboard/destinations" routerLinkActive="active" class="navigation-subitem"
-        title="Destinations" (click)="closeOnNavigation()">
-
-        <i class="fa fa-globe"></i>
-
-        <span>
-          Destinations
-        </span>
-
-      </a>
-
       <button type="button" class="navigation-group navigation-nested-group" [class.expanded]="contentOpen"
         (click)="toggleContent()" title="Content">
 
         <span class="navigation-group-left">
 
-          <i class="fa fa-file-text-o"></i>
+          <span class="menu-icon">
+            <i class="bi bi-file-earmark-text"></i>
+          </span>
+
 
           <span>
             Content
@@ -211,7 +198,9 @@
         <a routerLink="/SuperAdminDashboard/PostTypes" routerLinkActive="active" class="navigation-subitem"
           title="Post Types" (click)="closeOnNavigation()">
 
-          <i class="fa fa-file-text-o"></i>
+          <span class="menu-icon">
+            <i class="bi bi-file-earmark-richtext"></i>
+          </span>
 
           <span>
             Post Types
@@ -225,7 +214,9 @@
         <a routerLink="/SuperAdminDashboard/PostCategories" routerLinkActive="active" class="navigation-subitem"
           title="Post Categories" (click)="closeOnNavigation()">
 
-          <i class="fa fa-tags"></i>
+          <span class="menu-icon">
+            <i class="bi bi-tags"></i>
+          </span>
 
           <span>
             Post Categories
@@ -253,7 +244,9 @@
       <a routerLink="/SuperAdminDashboard/Airports" routerLinkActive="active" class="navigation-subitem"
         title="Airlines" (click)="closeOnNavigation()">
 
-        <i class="fa fa-plane"></i>
+        <span class="menu-icon">
+          <i class="bi bi-airplane-engines"></i>
+        </span>
 
         <span>
           Airports
@@ -265,7 +258,9 @@
       <a routerLink="/SuperAdminDashboard/Services" routerLinkActive="active" class="navigation-subitem"
         title="Services" (click)="closeOnNavigation()">
 
-        <i class="fa fa-cogs"></i>
+        <span class="menu-icon">
+          <i class="bi bi-gear-wide-connected"></i>
+        </span>
 
         <span>
           Services
@@ -278,7 +273,9 @@
       <a routerLink="/SuperAdminDashboard/passengerTypes" routerLinkActive="active" class="navigation-subitem"
         title="Services" (click)="closeOnNavigation()">
 
-        <i class="fa fa-cogs"></i>
+        <span class="menu-icon">
+          <i class="bi bi-people"></i>
+        </span>
 
         <span>
           Passenger Types
@@ -290,7 +287,9 @@
       <a routerLink="/SuperAdminDashboard/flight-types" routerLinkActive="active" class="navigation-subitem"
         title="Services" (click)="closeOnNavigation()">
 
-        <i class="fa fa-cogs"></i>
+        <span class="menu-icon">
+          <i class="bi bi-airplane"></i>
+        </span>
 
         <span>
           Flight Types
@@ -302,25 +301,15 @@
       <a routerLink="/SuperAdminDashboard/FlightRoutesTypes" routerLinkActive="active" class="navigation-subitem"
         title="Services" (click)="closeOnNavigation()">
 
-        <i class="fa fa-cogs"></i>
+        <span class="menu-icon">
+          <i class="bi bi-signpost-2"></i>
+        </span>
 
         <span>
           Flight Routes Types
         </span>
 
       </a>
-
-      <a routerLink="/SuperAdminDashboard/packages" routerLinkActive="active" class="navigation-subitem"
-        title="Travel Packages" (click)="closeOnNavigation()">
-
-        <i class="fa fa-suitcase"></i>
-
-        <span>
-          Travel Packages
-        </span>
-
-      </a>
-
     </div>
 
     }
@@ -378,65 +367,6 @@
 
         <span>
           Reports
-        </span>
-
-      </a>
-
-    </div>
-
-    }
-
-    <div class="navigation-title">
-      SYSTEM
-    </div>
-
-
-    <button type="button" class="navigation-group" [class.expanded]="systemOpen" (click)="toggleSystem()"
-      title="System">
-
-      <span class="navigation-group-left">
-
-        <i class="fa fa-cog"></i>
-
-        <span>
-          System
-        </span>
-
-      </span>
-
-      <i class="fa fa-chevron-down group-arrow" [class.rotate]="systemOpen"></i>
-
-    </button>
-
-
-    @if (systemOpen) {
-
-    <div class="navigation-submenu">
-
-
-      <!-- USERS -->
-
-      <a routerLink="/SuperAdminDashboard/users" routerLinkActive="active" class="navigation-subitem" title="Users"
-        (click)="closeOnNavigation()">
-
-        <i class="fa fa-user-circle"></i>
-
-        <span>
-          Users
-        </span>
-
-      </a>
-
-
-      <!-- SETTINGS -->
-
-      <a routerLink="/SuperAdminDashboard/settings" routerLinkActive="active" class="navigation-subitem"
-        title="Settings" (click)="closeOnNavigation()">
-
-        <i class="fa fa-cog"></i>
-
-        <span>
-          Settings
         </span>
 
       </a>
