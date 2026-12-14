@@ -46,6 +46,15 @@
           },
           "configurations": {
             "production": {
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
+              "outputHashing": "all",
               "budgets": [
                 {
                   "type": "initial",
@@ -57,8 +66,7 @@
                   "maximumWarning": "12kB",
                   "maximumError": "70kB"
                 }
-              ],
-              "outputHashing": "all"
+              ]
             },
             "development": {
               "optimization": false,
