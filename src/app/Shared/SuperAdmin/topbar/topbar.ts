@@ -4,7 +4,7 @@ import { AuthService } from '../../../Core/Services/auth.service/auth.service';
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',
 })

@@ -1,96 +1,106 @@
+
 <div class="services-container">
 
-  <!-- =========================================================
-       PAGE HEADER
-  ========================================================== -->
-
+  <!-- PAGE HERO -->
   <section class="page-header">
+    <div class="header-background"></div>
+    <div class="header-overlay"></div>
 
     <div class="header-content">
 
       <div class="header-eyebrow">
-
         <span class="eyebrow-line"></span>
-
-        <span>
-          SHAH TRAVELING AGENCY
-        </span>
-
+        SHAH TRAVELING AGENCY
         <span class="eyebrow-line"></span>
-
       </div>
 
-
       <h1>
-        Our Travel Services
+        Discover Our
+        <span>Travel Services</span>
       </h1>
 
-
       <p>
-        Explore the travel services provided by
-        our branches and discover everything you
-        need for a smooth journey.
+        Explore the travel services offered by our branches.
+        Find the right service and let us make your journey
+        more comfortable.
       </p>
 
-    </div>
+      <div class="header-bottom">
+        <span class="header-line"></span>
+        <span>EXPLORE. DISCOVER. TRAVEL.</span>
+      </div>
 
+    </div>
   </section>
 
 
-  <!-- =========================================================
-       SEARCH SECTION
-       50% HEADER / 50% BODY
-  ========================================================== -->
-
+  <!-- SEARCH SECTION -->
   <section class="search-section">
 
     <div class="search-container">
 
-      <!-- Search Input -->
+      <div class="search-heading">
+        <div>
+          <span class="section-eyebrow">FIND WHAT YOU NEED</span>
+          <h2>Explore Our Services</h2>
+        </div>
 
-      <div class="search-input-wrapper">
-
-        <i class="fa fa-search"></i>
-
-        <input
-          type="text"
-          [(ngModel)]="search"
-          (keyup.enter)="onSearch()"
-          placeholder="Search services..."
-        />
-
+        <span class="search-description">
+          Search through our available travel services.
+        </span>
       </div>
 
+      <div class="search-controls">
 
-      <!-- Search Button -->
+        <div class="search-input-wrapper">
+          <i class="fa fa-search"></i>
 
-      <app-button
-        label="Search"
-        icon="fa fa-search"
-        variant="primary"
-        size="medium"
-        type="button"
-        (clicked)="onSearch()">
-      </app-button>
+          <input
+            type="text"
+            [(ngModel)]="search"
+            (keyup.enter)="onSearch()"
+            placeholder="Search services by name..."
+          />
+
+          @if (search) {
+            <button
+              type="button"
+              class="clear-input"
+              (click)="clearSearch()"
+              aria-label="Clear search">
+              <i class="fa fa-times"></i>
+            </button>
+          }
+        </div>
+
+        <app-button
+          label="Search Services"
+          icon="fa fa-search"
+          variant="primary"
+          size="medium"
+          type="button"
+          (clicked)="onSearch()">
+        </app-button>
+
+      </div>
 
     </div>
 
   </section>
 
 
-  <!-- =========================================================
-       SERVICES CONTENT
-  ========================================================== -->
-
+  <!-- SERVICES CONTENT -->
   <section class="services-content">
 
+    <div class="content-heading">
+      <div>
+        <span class="section-eyebrow">AVAILABLE SERVICES</span>
+        <h2>Choose Your Service</h2>
+      </div>
+    </div>
 
-   
 
-    <!-- =======================================================
-         LOADING
-    ======================================================== -->
-
+    <!-- LOADING -->
     @if (loading) {
 
       <div class="services-grid">
@@ -99,20 +109,17 @@
 
           <article class="skeleton-card">
 
-            <div class="card-top">
-
+            <div class="skeleton-top">
               <div class="skeleton-icon"></div>
-
               <div class="skeleton-number"></div>
-
             </div>
 
-
+            <div class="skeleton-category"></div>
             <div class="skeleton-title"></div>
-
             <div class="skeleton-text"></div>
-
             <div class="skeleton-text short"></div>
+
+            <div class="skeleton-footer"></div>
 
           </article>
 
@@ -123,86 +130,75 @@
     }
 
 
-    <!-- =======================================================
-         SERVICES
-    ======================================================== -->
-
+    <!-- SERVICES -->
     @if (!loading && branchServices.length > 0) {
 
-  <div
-    class="services-grid"
-    [class.one-service]="branchServices.length === 1"
-    [class.two-services]="branchServices.length === 2"
-    [class.three-services]="branchServices.length >= 3"
-  >
+      <div
+        class="services-grid"
+        [class.one-service]="branchServices.length === 1"
+        [class.two-services]="branchServices.length === 2"
+        [class.three-services]="branchServices.length >= 3"
+      >
 
-    @for (
-      service of branchServices;
-      track service.branchServiceName;
-      let i = $index
-    ) {
+        @for (
+          service of branchServices;
+          track service.branchServiceName;
+          let i = $index
+        ) {
 
-      <app-global-card
+          <app-global-card
 
-        [number]="
-          (
-            (pageNumber - 1) * pageSize + i + 1
-          )
-          .toString()
-          .padStart(2, '0')
-        "
+            [number]="
+              (
+                (pageNumber - 1) * pageSize + i + 1
+              )
+              .toString()
+              .padStart(2, '0')
+            "
 
-        icon="fa fa-plane"
+            icon="fa fa-plane"
 
-        [category]="service.serviceName"
+            [category]="service.serviceName"
 
-        [title]="service.branchServiceName"
+            [title]="service.branchServiceName"
 
-        [description]="
-          'Professional travel services provided by ' +
-          service.branchName
-        "
+            [description]="
+              'Professional travel services provided by ' +
+              service.branchName
+            "
 
-        [footerText]="service.branchName"
+            [footerText]="service.branchName"
 
-        [clickable]="true"
+            [clickable]="true"
 
-        (cardClick)="onServiceClick(service)"
+            (cardClick)="onServiceClick(service)"
 
-      />
+          />
+
+        }
+
+      </div>
 
     }
 
-  </div>
 
-}
-
-
-    <!-- =======================================================
-         EMPTY STATE
-    ======================================================== -->
-
+    <!-- EMPTY STATE -->
     @if (!loading && branchServices.length === 0) {
 
       <div class="empty-services">
 
         <div class="empty-icon">
-
           <i class="fa fa-compass"></i>
-
         </div>
 
+        <span class="section-eyebrow">NO RESULTS</span>
 
-        <h3>
-          No Services Found
-        </h3>
-
+        <h3>No Services Found</h3>
 
         <p>
-          We couldn't find any services matching
-          your search. Try another keyword.
+          We couldn't find any services matching your search.
+          Try another keyword to explore available services.
         </p>
-
 
         <app-button
           label="Clear Search"
@@ -218,10 +214,7 @@
     }
 
 
-    <!-- =======================================================
-         PAGINATION
-    ======================================================== -->
-
+    <!-- PAGINATION -->
     @if (!loading && totalRecords > pageSize) {
 
       <div class="pagination">
@@ -236,23 +229,12 @@
           (clicked)="onPageChange(pageNumber - 1)">
         </app-button>
 
-
         <div class="page-info">
-
-          Page
-
-          <strong>
-            {{ pageNumber }}
-          </strong>
-
-          of
-
-          <strong>
-            {{ totalPages }}
-          </strong>
-
+          <span>PAGE</span>
+          <strong>{{ pageNumber }}</strong>
+          <span>OF</span>
+          <strong>{{ totalPages }}</strong>
         </div>
-
 
         <app-button
           label="Next"

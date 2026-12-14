@@ -1,712 +1,261 @@
-<!-- =====================================================
-     HERO / PLAN YOUR TRIP
-====================================================== -->
-
-<section class="hero-section">
-
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content">
-
-    <span class="hero-badge">
-      <i class="fa fa-globe"></i>
-      Welcome to Shah Traveling
-    </span>
-
-    <h1>
-      Plan Your Trip.
-      <span>Live The Journey.</span>
-    </h1>
-
-    <p>
-      Find your destination, calculate your trip,
-      and start your journey in just a few clicks.
-    </p>
-
-    <div class="hero-actions">
-
-      <button
-        class="primary-button"
-        type="button"
-        (click)="scrollToCalculator()">
-
-        <i class="fa fa-paper-plane"></i>
-        Plan My Trip
-
-      </button>
-
-      <button
-        class="outline-button"
-        type="button"
-        (click)="scrollToDestinations()">
-
-        <i class="fa fa-globe"></i>
-        Explore Locations
-
-      </button>
-
-    </div>
-
-  </div>
-
-
-  <!-- QUICK TRIP SEARCH -->
-
-  <div class="trip-search">
-
-    <div class="search-field">
-
-      <div class="field-icon">
-        <i class="fa fa-map-marker"></i>
-      </div>
-
-      <div class="field-content">
-
-        <small>Destination</small>
-
-        <select [(ngModel)]="selectedDestination">
-
-          <option value="">
-            Where do you want to go?
-          </option>
-
-          <option value="Dubai">
-            Dubai
-          </option>
-
-          <option value="Turkey">
-            Turkey
-          </option>
-
-          <option value="Maldives">
-            Maldives
-          </option>
-
-          <option value="Saudi Arabia">
-            Saudi Arabia
-          </option>
-
-          <option value="Malaysia">
-            Malaysia
-          </option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-
-    <div class="search-divider"></div>
-
-
-    <div class="search-field">
-
-      <div class="field-icon">
-        <i class="fa fa-calendar"></i>
-      </div>
-
-      <div class="field-content">
-
-        <small>Travel Date</small>
-
-        <input
-          type="date"
-          [(ngModel)]="travelDate">
-
-      </div>
-
-    </div>
-
-
-    <div class="search-divider"></div>
-
-
-    <div class="search-field travelers-field">
-
-      <div class="field-icon">
-        <i class="fa fa-users"></i>
-      </div>
-
-      <div class="field-content">
-
-        <small>Travelers</small>
-
-        <div class="traveler-counter">
-
-          <button
-            type="button"
-            (click)="decreaseTravelers()">
-            −
-          </button>
-
-          <strong>
-            {{ travelers }}
-          </strong>
-
-          <button
-            type="button"
-            (click)="increaseTravelers()">
-            +
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <button
-      class="search-button"
-      type="button"
-      (click)="calculateTrip()">
-
-      <i class="fa fa-search"></i>
-
-      Calculate
-
-    </button>
-
-  </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     POPULAR LOCATIONS
-====================================================== -->
-
-<section
-  class="locations-section"
-  id="destinations">
-
-  <div class="section-heading">
-
-    <div>
-
-      <span class="section-label">
-        <i class="fa fa-compass"></i>
-        Explore
-      </span>
-
-      <h2>
-        Find Your
-        <span>Perfect Location</span>
-      </h2>
-
-    </div>
-
-    <span class="section-small-text">
-      Popular destinations
-    </span>
-
-  </div>
-
-
-  <div class="location-grid">
-
-
-    <article
-      class="location-card location-dubai"
-  (click)="openImage('/travelingPictures/dubai.jpg')">
-
-      <div class="location-overlay"></div>
-
-      <div class="location-content">
-
-        <span>United Arab Emirates</span>
-
-        <h3>Dubai</h3>
-
-        <div class="location-bottom">
-
-          <strong>From $899</strong>
-
-          <i class="fa fa-arrow-right"></i>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <article
-      class="location-card location-turkey"
-      (click)="openImage('/travelingPictures/Turkey.jpg')">
-
-      <div class="location-overlay"></div>
-
-      <div class="location-content">
-
-        <span>Europe & Asia</span>
-
-        <h3>Turkey</h3>
-
-        <div class="location-bottom">
-
-          <strong>From $999</strong>
-
-          <i class="fa fa-arrow-right"></i>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <article
-      class="location-card location-maldives"
-      (click)="openImage('/travelingPictures/maldives.jpg')">
-
-      <div class="location-overlay"></div>
-
-      <div class="location-content">
-
-        <span>Indian Ocean</span>
-
-        <h3>Maldives</h3>
-
-        <div class="location-bottom">
-
-          <strong>From $1,299</strong>
-
-          <i class="fa fa-arrow-right"></i>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <article
-      class="location-card location-saudi"
-      (click)="openImage('/travelingPictures/saudiArabia.jpg')">
-
-      <div class="location-overlay"></div>
-
-      <div class="location-content">
-
-        <span>Middle East</span>
-
-        <h3>Saudi Arabia</h3>
-
-        <div class="location-bottom">
-
-          <strong>From $799</strong>
-
-          <i class="fa fa-arrow-right"></i>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-  </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     TRIP CALCULATOR
-====================================================== -->
-
-<section
-  class="calculator-section"
-  id="calculator">
-
-  <div class="calculator-wrapper">
-
-
-    <div class="calculator-intro">
-
-      <span class="section-label light-label">
-        <i class="fa fa-calculator"></i>
-        Smart Trip Planner
-      </span>
-
-      <h2>
-        Calculate Your
-        <span>Trip</span>
-      </h2>
+<main class="home-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <span class="hero-eyebrow">WELCOME TO SHAH TRAVELING</span>
+
+      <h1>
+        Where would you like
+        <span>to travel?</span>
+      </h1>
 
       <p>
-        Select your destination, duration and travelers.
-        Get an estimated trip cost instantly.
+        Explore the world with confidence. Discover amazing destinations,
+        memorable experiences and journeys made simple.
       </p>
 
-      <div class="calculator-features">
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">
+          Explore Our Services
+          <span>↗</span>
+        </a>
 
-        <span>
-          <i class="fa fa-check"></i>
-          Quick estimate
-        </span>
-
-        <span>
-          <i class="fa fa-check"></i>
-          Flexible options
-        </span>
-
-        <span>
-          <i class="fa fa-check"></i>
-          No commitment
-        </span>
-
+        <a href="#destinations" class="btn-outline">
+          Discover Destinations
+        </a>
       </div>
 
+      <div class="hero-bottom-text">
+        <span class="hero-line"></span>
+        <span>YOUR JOURNEY STARTS HERE</span>
+      </div>
     </div>
+  </section>
 
 
-    <div class="calculator-card">
+  <!-- SERVICES SECTION -->
+  <section class="services-section section-spacing" id="services">
+    <div class="container">
 
-      <div class="calculator-top">
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">WHAT WE OFFER</span>
+          <h2>Explore Our Services</h2>
+          <p>
+            Everything you need for a comfortable and memorable journey.
+          </p>
+        </div>
 
-        <span>
-          <i class="fa fa-map-marker"></i>
-          Your Trip
-        </span>
-
-        <span class="estimate-label">
-          Estimated Price
-        </span>
-
+        <a href="#" class="view-all-link">
+          View All Services <span>↗</span>
+        </a>
       </div>
 
+      <div class="services-grid">
 
-      <div class="calculator-fields">
+        <article class="service-card">
+          <div class="service-image flight-image"></div>
+          <div class="service-content">
+            <span class="service-number">01</span>
+            <h3>Flight Booking</h3>
+            <p>Find suitable flights and make your next journey easier.</p>
+            <a href="#" class="card-link">Explore Flights <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-image hotel-image"></div>
+          <div class="service-content">
+            <span class="service-number">02</span>
+            <h3>Hotel Booking</h3>
+            <p>Discover comfortable stays for every kind of traveller.</p>
+            <a href="#" class="card-link">Explore Hotels <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-image package-image"></div>
+          <div class="service-content">
+            <span class="service-number">03</span>
+            <h3>Tour Packages</h3>
+            <p>Explore holiday packages and discover exciting places.</p>
+            <a href="#" class="card-link">View Packages <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-image travel-image"></div>
+          <div class="service-content">
+            <span class="service-number">04</span>
+            <h3>Travel Services</h3>
+            <p>Get assistance with your additional travel requirements.</p>
+            <a href="#" class="card-link">Discover More <span>→</span></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
 
 
-        <div class="calculator-field">
+  <!-- DESTINATIONS SECTION -->
+  <section class="destinations-section section-spacing" id="destinations">
+    <div class="container">
 
-          <label>
-            Destination
-          </label>
-
-          <select [(ngModel)]="selectedDestination">
-
-            <option value="">
-              Select destination
-            </option>
-
-            <option value="Dubai">
-              Dubai
-            </option>
-
-            <option value="Turkey">
-              Turkey
-            </option>
-
-            <option value="Maldives">
-              Maldives
-            </option>
-
-            <option value="Saudi Arabia">
-              Saudi Arabia
-            </option>
-
-          </select>
-
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">EXPLORE THE WORLD</span>
+          <h2>Popular Destinations</h2>
+          <p>Discover beautiful places and find inspiration for your next trip.</p>
         </div>
 
+        <a href="#" class="view-all-link">
+          Explore All <span>↗</span>
+        </a>
+      </div>
 
-        <div class="calculator-field">
+      <div class="destinations-grid">
 
-          <label>
-            Duration
-          </label>
+        <article class="destination-card destination-large">
+          <div class="destination-image dubai-image"></div>
+          <div class="destination-overlay"></div>
+          <div class="destination-info">
+            <span>UNITED ARAB EMIRATES</span>
+            <h3>Dubai</h3>
+            <a href="#">Discover Destination ↗</a>
+          </div>
+        </article>
 
-          <select [(ngModel)]="duration">
+        <article class="destination-card">
+          <div class="destination-image maldives-image"></div>
+          <div class="destination-overlay"></div>
+          <div class="destination-info">
+            <span>INDIAN OCEAN</span>
+            <h3>Maldives</h3>
+            <a href="#">Discover Destination ↗</a>
+          </div>
+        </article>
 
-            <option [value]="3">
-              3 Days
-            </option>
+        <article class="destination-card">
+          <div class="destination-image switzerland-image"></div>
+          <div class="destination-overlay"></div>
+          <div class="destination-info">
+            <span>EUROPE</span>
+            <h3>Switzerland</h3>
+            <a href="#">Discover Destination ↗</a>
+          </div>
+        </article>
 
-            <option [value]="5">
-              5 Days
-            </option>
+      </div>
+    </div>
+  </section>
 
-            <option [value]="7">
-              7 Days
-            </option>
 
-            <option [value]="10">
-              10 Days
-            </option>
+  <!-- FEATURED OFFERS SECTION -->
+  <section class="offers-section section-spacing">
+    <div class="container">
 
-          </select>
-
+      <div class="section-heading">
+        <div>
+          <span class="section-eyebrow">SPECIAL SELECTION</span>
+          <h2>Featured Travel Offers</h2>
+          <p>Explore selected travel opportunities for your next journey.</p>
         </div>
 
+        <a href="#" class="view-all-link">
+          View All Offers <span>↗</span>
+        </a>
+      </div>
 
-        <div class="calculator-field">
+      <div class="offers-grid">
 
-          <label>
-            Travelers
-          </label>
+        <article class="offer-card">
+          <div class="offer-image offer-dubai"></div>
+          <div class="offer-details">
+            <span class="offer-category">CITY ESCAPE</span>
+            <h3>Discover the Beauty of Dubai</h3>
+            <p>Experience an unforgettable city destination.</p>
+            <a href="#" class="card-link">Explore Offer <span>→</span></a>
+          </div>
+        </article>
 
-          <div class="large-counter">
+        <article class="offer-card">
+          <div class="offer-image offer-maldives"></div>
+          <div class="offer-details">
+            <span class="offer-category">ISLAND GETAWAY</span>
+            <h3>Escape to the Maldives</h3>
+            <p>Enjoy peaceful beaches and beautiful ocean views.</p>
+            <a href="#" class="card-link">Explore Offer <span>→</span></a>
+          </div>
+        </article>
 
-            <button
-              type="button"
-              (click)="decreaseTravelers()">
-              −
-            </button>
+      </div>
+    </div>
+  </section>
 
-            <strong>
-              {{ travelers }}
-            </strong>
 
-            <button
-              type="button"
-              (click)="increaseTravelers()">
-              +
-            </button>
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="why-section section-spacing">
+    <div class="container why-container">
 
+      <div class="why-image">
+        <div class="why-image-main"></div>
+        <div class="why-image-accent"></div>
+      </div>
+
+      <div class="why-content">
+        <span class="section-eyebrow">WHY SHAH TRAVELING</span>
+
+        <h2>
+          Your journey deserves
+          <span>the right travel partner.</span>
+        </h2>
+
+        <p class="why-description">
+          We aim to make travelling easier by providing reliable assistance
+          and convenient travel services from the beginning of your journey.
+        </p>
+
+        <div class="why-features">
+
+          <div class="why-feature">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h4>Trusted Travel Assistance</h4>
+              <p>Support and guidance throughout your travel experience.</p>
+            </div>
+          </div>
+
+          <div class="why-feature">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h4>Competitive Travel Deals</h4>
+              <p>Explore suitable travel options for different budgets.</p>
+            </div>
+          </div>
+
+          <div class="why-feature">
+            <div class="feature-icon">✓</div>
+            <div>
+              <h4>Customer-Focused Service</h4>
+              <p>We put your travel needs and experience first.</p>
+            </div>
           </div>
 
         </div>
 
-
+        <a href="#" class="btn-primary">
+          Learn More About Us <span>↗</span>
+        </a>
       </div>
-
-
-      <div class="estimate-result">
-
-        <div>
-
-          <small>
-            Estimated trip cost
-          </small>
-
-          <strong>
-            ${{ estimatedPrice | number }}
-          </strong>
-
-        </div>
-
-        <button
-          type="button"
-          (click)="calculateTrip()">
-
-          Calculate
-
-          <i class="fa fa-arrow-right"></i>
-
-        </button>
-
-      </div>
-
 
     </div>
+  </section>
 
-  </div>
 
-</section>
 
-
-
-<!-- =====================================================
-     SERVICES
-====================================================== -->
-
-<section
-  class="services-section"
-  id="services">
-
-  <div class="services-heading">
-
-    <div>
-
-      <span class="section-label">
-        <i class="fa fa-star"></i>
-        Our Services
-      </span>
-
-      <h2>
-        Everything You Need
-        <span>For Your Trip</span>
-      </h2>
-
-    </div>
-
-    <p>
-      Simple travel solutions,
-      all in one place.
-    </p>
-
-  </div>
-
-
-  <div class="services-grid">
-
-
-    <article class="service-card">
-
-      <div class="service-icon">
-        <i class="fa fa-plane"></i>
-      </div>
-
-      <div>
-
-        <h3>Flight Booking</h3>
-
-        <p>
-          Find the right flight for your journey.
-        </p>
-
-      </div>
-
-      <i class="fa fa-arrow-right service-arrow"></i>
-
-    </article>
-
-
-    <article class="service-card">
-
-      <div class="service-icon">
-        <i class="fa fa-hotel"></i>
-      </div>
-
-      <div>
-
-        <h3>Hotel Booking</h3>
-
-        <p>
-          Comfortable stays at great locations.
-        </p>
-
-      </div>
-
-      <i class="fa fa-arrow-right service-arrow"></i>
-
-    </article>
-
-
-    <article class="service-card">
-
-      <div class="service-icon">
-        <i class="fa fa-file-text-o"></i>
-      </div>
-
-      <div>
-
-        <h3>Visa Assistance</h3>
-
-        <p>
-          Guidance throughout your visa process.
-        </p>
-
-      </div>
-
-      <i class="fa fa-arrow-right service-arrow"></i>
-
-    </article>
-
-
-    <article class="service-card">
-
-      <div class="service-icon">
-        <i class="fa fa-suitcase"></i>
-      </div>
-
-      <div>
-
-        <h3>Tour Packages</h3>
-
-        <p>
-          Ready-made trips for unforgettable journeys.
-        </p>
-
-      </div>
-
-      <i class="fa fa-arrow-right service-arrow"></i>
-
-    </article>
-
-
-  </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     FINAL CTA
-====================================================== -->
-
-<section class="final-cta">
-
-  <div>
-
-    <span class="cta-plane">
-      <i class="fa fa-paper-plane"></i>
-    </span>
-
-    <h2>
-      Ready To
-      <span>Travel?</span>
-    </h2>
-
-    <p>
-      Plan your next journey with us.
-    </p>
-
-  </div>
-
-
-  <div class="cta-actions">
-
-    <button
-      class="cta-primary"
-      type="button"
-      (click)="scrollToCalculator()">
-
-      <i class="fa fa-calculator"></i>
-      Calculate My Trip
-
-    </button>
-
-    <a
-      href="https://wa.me/YOUR_NUMBER"
-      target="_blank"
-      class="cta-whatsapp">
-
-      <i class="fa fa-whatsapp"></i>
-      WhatsApp Us
-
-    </a>
-
-  </div>
-
-</section>
-
-
-
-
-
-
-
-<!-- IMAGE LIGHTBOX -->
-
-<div
-  class="image-lightbox"
-  *ngIf="selectedImage"
-  (click)="closeImage()">
-
-  <div class="lightbox-close">
-    <i class="fa fa-times"></i>
-  </div>
-
-  <img
-    [src]="selectedImage"
-    alt="Travel destination"
-    (click)="$event.stopPropagation()">
-
-</div>
+</main>
