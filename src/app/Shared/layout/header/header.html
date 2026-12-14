@@ -1,82 +1,71 @@
+
 <header class="site-header">
 
   <div class="header-container">
 
-    <!-- ================================= -->
     <!-- LOGO -->
-    <!-- ================================= -->
-
     <a
       routerLink="/"
       class="logo"
       (click)="closeMobileMenu()">
 
-      SHAH TRAVELING AGENCY
+      <img
+        src="/travelingPictures/favicon.svg"
+        alt="Shah Traveling Agency Logo"
+        class="logo-image">
+
+      <span class="logo-text">
+        <strong>SHAH TRAVELING</strong>
+        <small>TRAVEL AGENCY</small>
+      </span>
 
     </a>
 
 
-    <!-- ================================= -->
     <!-- DESKTOP NAVIGATION -->
-    <!-- ================================= -->
-
     <nav class="desktop-nav">
 
       <a
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }">
-
         Home
-
       </a>
 
       <a
-  routerLink="/SharedTickets"
-  routerLinkActive="active">
-  Tickets
-</a>
+        routerLink="/SharedTickets"
+        routerLinkActive="active">
+        Tickets
+      </a>
 
       <a
         routerLink="/destinations"
         routerLinkActive="active">
-
         Locations
-
       </a>
-
 
       <a
         routerLink="/services"
         routerLinkActive="active">
-
         Services
-
       </a>
 
       <a
         routerLink="/about"
         routerLinkActive="active">
-
         About
-
       </a>
 
       <a
         routerLink="/contact"
         routerLinkActive="active">
-
         Contact
-
       </a>
 
     </nav>
 
 
-    <!-- ================================= -->
     <!-- DESKTOP AUTH -->
-    <!-- ================================= -->
-
     <div class="desktop-auth">
 
       @if (!isLoggedIn) {
@@ -129,7 +118,6 @@
 
         }
 
-
         <app-button
           label="Logout"
           variant="success"
@@ -143,10 +131,7 @@
     </div>
 
 
-    <!-- ================================= -->
     <!-- MOBILE BUTTON -->
-    <!-- ================================= -->
-
     <button
       type="button"
       class="mobile-menu-button"
@@ -159,10 +144,7 @@
   </div>
 
 
-  <!-- ===================================== -->
   <!-- MOBILE NAVIGATION -->
-  <!-- ===================================== -->
-
   @if (mobileMenuOpen) {
 
     <div class="mobile-menu">
@@ -174,78 +156,48 @@
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
           (click)="closeMobileMenu()">
-
           Home
-
         </a>
-
 
         <a
           routerLink="/SharedTickets"
           routerLinkActive="active"
           (click)="closeMobileMenu()">
-
           Tickets
-
         </a>
-
 
         <a
           routerLink="/destinations"
           routerLinkActive="active"
           (click)="closeMobileMenu()">
-
           Locations
-
         </a>
-
-
-        <a
-          routerLink="/packages"
-          routerLinkActive="active"
-          (click)="closeMobileMenu()">
-
-          Packages
-
-        </a>
-
 
         <a
           routerLink="/services"
           routerLinkActive="active"
           (click)="closeMobileMenu()">
-
           Services
-
         </a>
-
 
         <a
           routerLink="/about"
           routerLinkActive="active"
           (click)="closeMobileMenu()">
-
           About
-
         </a>
-
 
         <a
           routerLink="/contact"
           routerLinkActive="active"
           (click)="closeMobileMenu()">
-
           Contact
-
         </a>
 
       </nav>
 
 
-      <!-- ================================= -->
       <!-- MOBILE AUTH -->
-      <!-- ================================= -->
-
       <div class="mobile-auth">
 
         @if (!isLoggedIn) {
@@ -301,7 +253,6 @@
             </app-button>
 
           }
-
 
           <app-button
             label="Logout"

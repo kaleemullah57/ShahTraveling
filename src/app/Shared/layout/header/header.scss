@@ -1,39 +1,39 @@
+
+/* ==========================================
+   DEEP FOREST PREMIUM HEADER
+   ========================================== */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-
   width: 100%;
 
-  background: #ffffff;
-  border-bottom: 1px solid #e8ecea;
+  background: #102D25;
+  border-bottom: 1px solid rgba(217, 182, 111, 0.25);
 
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.16);
 }
 
 
-/* ==========================================
-   HEADER CONTAINER
-   ========================================== */
+/* HEADER CONTAINER */
 
 .header-container {
   width: 100%;
   max-width: 1400px;
-
-  min-height: 74px;
+  min-height: 82px;
 
   margin: 0 auto;
   padding: 0 32px;
 
   display: flex;
   align-items: center;
-
   gap: 30px;
 }
 
 
 /* ==========================================
-   LOGO
+   BRAND LOGO
    ========================================== */
 
 .logo {
@@ -41,31 +41,50 @@
 
   display: inline-flex;
   align-items: center;
+  gap: 12px;
 
-  color: #0f6045;
-
+  color: #ffffff;
   text-decoration: none;
-
-  font-size: 21px;
-  font-weight: 800;
-
-  letter-spacing: 0.5px;
-
   white-space: nowrap;
 
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .logo:hover {
-  color: #0b4d38;
   transform: translateY(-1px);
+}
+
+.logo-image {
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logo-text strong {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+}
+
+.logo-text small {
+  color: #D9B66F;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
 }
 
 
 /* ==========================================
-   DESKTOP NAV
+   DESKTOP NAVIGATION
    ========================================== */
 
 .desktop-nav {
@@ -75,9 +94,8 @@
   align-items: center;
   justify-content: center;
 
-  gap: 26px;
+  gap: 23px;
 }
-
 
 .desktop-nav a {
   position: relative;
@@ -85,60 +103,45 @@
   display: inline-flex;
   align-items: center;
 
-  padding: 27px 0;
+  padding: 31px 0;
 
-  color: #475569;
-
+  color: #E5EDE9;
   text-decoration: none;
 
   font-size: 14px;
   font-weight: 600;
-
   white-space: nowrap;
 
-  transition:
-    color 0.2s ease;
+  transition: color 0.2s ease;
 }
-
 
 .desktop-nav a::after {
   content: '';
 
   position: absolute;
-
   left: 0;
   right: 0;
-
-  bottom: 17px;
+  bottom: 20px;
 
   height: 2px;
 
-  background: #0f6045;
-
-  border-radius: 2px;
+  background: #D9B66F;
+  border-radius: 3px;
 
   transform: scaleX(0);
-
   transform-origin: center;
 
-  transition:
-    transform 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
-
-.desktop-nav a:hover {
-  color: #0f6045;
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: #D9B66F;
 }
-
 
 .desktop-nav a:hover::after,
 .desktop-nav a.active::after {
   transform: scaleX(1);
-}
-
-
-.desktop-nav a.active {
-  color: #0f6045;
 }
 
 
@@ -151,15 +154,8 @@
 
   display: flex;
   align-items: center;
-
   gap: 10px;
 }
-
-
-/*
-  Your shared app-button component
-  may render its own internal button.
-*/
 
 .desktop-auth app-button {
   display: inline-flex;
@@ -178,31 +174,26 @@
 
   padding: 0;
 
-  border: 1px solid #dce5e1;
-  border-radius: 8px;
+  border: 1px solid rgba(217, 182, 111, 0.5);
+  border-radius: 9px;
 
-  background: #ffffff;
+  background: transparent;
+  color: #D9B66F;
 
-  color: #0f6045;
-
-  font-size: 18px;
+  font-size: 19px;
 
   cursor: pointer;
 
   align-items: center;
   justify-content: center;
 
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-
 .mobile-menu-button:hover {
-  background: #0f6045;
-  border-color: #0f6045;
-  color: #ffffff;
+  background: #D9B66F;
+  border-color: #D9B66F;
+  color: #102D25;
 }
 
 
@@ -215,14 +206,12 @@
 
   width: 100%;
 
-  background: #ffffff;
+  background: #102D25;
 
-  border-top: 1px solid #edf1ef;
+  border-top: 1px solid rgba(217, 182, 111, 0.2);
 
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
-
 
 .mobile-nav {
   display: flex;
@@ -231,17 +220,14 @@
   padding: 12px 20px;
 }
 
-
 .mobile-nav a {
   display: flex;
   align-items: center;
 
   min-height: 46px;
-
   padding: 10px 14px;
 
-  color: #475569;
-
+  color: #E5EDE9;
   text-decoration: none;
 
   font-size: 15px;
@@ -249,21 +235,13 @@
 
   border-radius: 7px;
 
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-
-.mobile-nav a:hover {
-  background: #f1f7f4;
-  color: #0f6045;
-}
-
-
+.mobile-nav a:hover,
 .mobile-nav a.active {
-  background: #eaf4f0;
-  color: #0f6045;
+  background: rgba(217, 182, 111, 0.12);
+  color: #D9B66F;
 }
 
 
@@ -276,12 +254,10 @@
   flex-direction: column;
 
   gap: 10px;
-
   padding: 14px 20px 20px;
 
-  border-top: 1px solid #edf1ef;
+  border-top: 1px solid rgba(217, 182, 111, 0.2);
 }
-
 
 .mobile-auth app-button {
   width: 100%;
@@ -296,23 +272,19 @@
 
   .header-container {
     padding: 0 22px;
-
-    gap: 20px;
-  }
-
-
-  .desktop-nav {
     gap: 18px;
   }
 
+  .desktop-nav {
+    gap: 16px;
+  }
 
   .desktop-nav a {
     font-size: 13px;
   }
 
-
-  .logo {
-    font-size: 18px;
+  .logo-text strong {
+    font-size: 16px;
   }
 
 }
@@ -325,36 +297,31 @@
 @media (max-width: 992px) {
 
   .header-container {
-    min-height: 68px;
-
+    min-height: 72px;
     padding: 0 18px;
-
     justify-content: space-between;
   }
 
-
-  .desktop-nav {
-    display: none;
-  }
-
-
+  .desktop-nav,
   .desktop-auth {
     display: none;
   }
-
 
   .mobile-menu-button {
     display: inline-flex;
   }
 
-
   .mobile-menu {
     display: block;
   }
 
+  .logo-image {
+    width: 48px;
+    height: 48px;
+  }
 
-  .logo {
-    font-size: 18px;
+  .logo-text strong {
+    font-size: 16px;
   }
 
 }
@@ -367,45 +334,47 @@
 @media (max-width: 576px) {
 
   .header-container {
-    min-height: 62px;
-
+    min-height: 65px;
     padding: 0 14px;
   }
 
-
   .logo {
-    font-size: 15px;
-
-    letter-spacing: 0.2px;
+    gap: 9px;
   }
 
+  .logo-image {
+    width: 43px;
+    height: 43px;
+  }
+
+  .logo-text strong {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text small {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
 
   .mobile-menu-button {
-    width: 38px;
-    height: 38px;
-
-    font-size: 16px;
+    width: 39px;
+    height: 39px;
+    font-size: 17px;
   }
-
 
   .mobile-nav {
     padding: 10px 14px;
   }
 
-
   .mobile-nav a {
     min-height: 44px;
-
     padding: 9px 12px;
-
     font-size: 14px;
   }
 
-
   .mobile-auth {
-    padding:
-      12px 14px
-      18px;
+    padding: 12px 14px 18px;
   }
 
 }
@@ -417,10 +386,19 @@
 
 @media (max-width: 380px) {
 
-  .logo {
-    font-size: 13px;
+  .logo-image {
+    width: 39px;
+    height: 39px;
   }
 
+  .logo-text strong {
+    font-size: 12px;
+  }
+
+  .logo-text small {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
 
   .header-container {
     padding: 0 10px;
@@ -430,29 +408,20 @@
 
 
 /* ==========================================
-   BUTTON ALIGNMENT
-   ========================================== */
-
-.desktop-auth app-button,
-.mobile-auth app-button {
-  vertical-align: middle;
-}
-
-
-/* ==========================================
    ACCESSIBILITY
    ========================================== */
 
 .mobile-menu-button:focus-visible,
 .desktop-nav a:focus-visible,
-.mobile-nav a:focus-visible {
-  outline: 2px solid #0f6045;
-  outline-offset: 2px;
+.mobile-nav a:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid #D9B66F;
+  outline-offset: 3px;
 }
 
 
 /* ==========================================
-   REDUCE MOTION
+   REDUCED MOTION
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
