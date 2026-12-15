@@ -1400,3 +1400,202 @@
 </div>
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Update Purchased Invoices  -->
+ 
+<!-- =====================================================
+     UPDATE PURCHASE INVOICE MODAL
+====================================================== -->
+
+@if (showPurchaseInvoiceEditForm) {
+
+  <div class="form-overlay">
+
+    <div class="form-modal">
+
+      <!-- HEADER -->
+      <div class="ticket-form-header">
+
+        <div>
+          <h2>Edit Purchase Invoice</h2>
+          <p>Update ticket purchase and flight information</p>
+        </div>
+
+        <button
+          type="button"
+          class="ticket-close-btn"
+          (click)="closeEditModal()">
+
+          <i class="fa fa-times"></i>
+
+        </button>
+
+      </div>
+
+      <!-- FORM -->
+      <form
+        [formGroup]="purchaseInvoiceForm"
+        (ngSubmit)="updatePurchaseInvoice()">
+
+        <input
+          type="hidden"
+          formControlName="purchaseInvoiceId">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label>Purchased From</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="purchasedFrom">
+
+            @if (
+              purchaseInvoiceForm.controls.purchasedFrom.touched &&
+              purchaseInvoiceForm.controls.purchasedFrom.invalid
+            ) {
+              <small class="text-danger">
+                Purchased From is required.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Purchase Reference</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="purchaseReference">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Quantity</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="quantity"
+              min="0.01"
+              step="0.01">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Purchase Price</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="purchasePrice"
+              min="0"
+              step="0.01">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Departure Date & Time</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="departureDateTime">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Arrival Date & Time</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="arrivalDateTime">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Valid From</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="validFrom">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Valid Until</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="validUntil">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Return Departure</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="returnDepartureDateTime">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Return Arrival</label>
+
+            <input
+              type="datetime-local"
+              class="form-control"
+              formControlName="returnArrivalDateTime">
+          </div>
+
+        </div>
+
+        <!-- FOOTER ACTIONS -->
+        <div class="d-flex justify-content-end gap-2">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="closeEditModal()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success"
+            [disabled]="isUpdating || purchaseInvoiceForm.invalid">
+
+            @if (isUpdating) {
+              <span class="spinner-border spinner-border-sm me-1"></span>
+              Updating...
+            } @else {
+              <i class="fa fa-save me-1"></i>
+              Update Invoice
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+}

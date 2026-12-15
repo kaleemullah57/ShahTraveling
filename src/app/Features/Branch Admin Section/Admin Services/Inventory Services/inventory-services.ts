@@ -1,5 +1,5 @@
 import { inject, Injectable, Service } from '@angular/core';
-import { AddTicketPurchaseRequest, PurchasedInvoiceSearchRequest, UpdatePurchasedInvoicePaymentRequest } from '../../Admin Models/Ticket Inventory Models/inventory-model';
+import { AddTicketPurchaseRequest, PurchasedInvoiceSearchRequest, UpdatePurchasedInvoicePaymentRequest, UpdatePurchaseInvoiceRequest } from '../../Admin Models/Ticket Inventory Models/inventory-model';
 import { ApiService } from '../../../../Core/Services/API Services/api-service';
 import { Observable } from 'rxjs';
 import { ApiResponse, AvailableTicketModel, AvailableTicketsRequest, ReduceSharedTicketQuantityRequest, ShareTicketsRequest, UpdateTicketSellingPriceRequest } from '../../Admin Models/Ticket Inventory Models/available-tickets';
@@ -19,6 +19,14 @@ export class InventoryServices {
         );
     }
 
+
+    // Update Purchased Invoices/ Tickets
+    updatePurchaseInvoice(request: UpdatePurchaseInvoiceRequest) {
+        return this.api.put(
+            'BranchAdmin/UpdatePurchaseInvoice',
+            request
+        );
+    }
 
 
 
@@ -101,7 +109,7 @@ export class InventoryServices {
 
 
 
-    
+
 
 
 

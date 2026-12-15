@@ -217,6 +217,24 @@ export interface TicketPurchaseStop {
 
 
 
+// Update Purchased Invoices / Tickets
+
+export interface UpdatePurchaseInvoiceRequest {
+  purchaseInvoiceId: number;
+  purchasedFrom: string;
+  purchaseReference: string | null;
+  departureDateTime: string | null;
+  arrivalDateTime: string | null;
+  quantity: number;
+  purchasePrice: number;
+  validFrom: string | null;
+  validUntil: string | null;
+  returnDepartureDateTime: string | null;
+  returnArrivalDateTime: string | null;
+}
+
+
+
 
 
 

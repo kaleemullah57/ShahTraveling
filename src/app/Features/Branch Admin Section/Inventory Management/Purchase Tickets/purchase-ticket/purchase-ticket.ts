@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { AddTicketPurchaseRequest, PurchasedInvoice, PurchasedInvoicePayment, PurchasedInvoiceSearchRequest, TicketPurchaseStop, UpdatePurchasedInvoicePaymentRequest } from '../../../Admin Models/Ticket Inventory Models/inventory-model';
+import { AddTicketPurchaseRequest, PurchasedInvoice, PurchasedInvoicePayment, PurchasedInvoiceSearchRequest, TicketPurchaseStop, UpdatePurchasedInvoicePaymentRequest, UpdatePurchaseInvoiceRequest } from '../../../Admin Models/Ticket Inventory Models/inventory-model';
 import { InventoryServices } from '../../../Admin Services/Inventory Services/inventory-services';
 import { DataTable, TableAction, TableColumn } from '../../../../../Shared/components/DataTables/data-table/data-table';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { DownloadpdfService } from '../../../../../Core/Services/Download pdf Service/downloadpdf-service';
 import { NotificationService } from '../../../../../Core/Services/Notification Services/notification-service';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, forms, FormButton } from '../../../../../Shared/components/Forms/forms/forms';
 import { DropdownItem, DropdownResponse, GlobalDropdownService } from '../../../../../Core/Services/Dropdown Services/global-dropdown-service';
 import { Button } from '../../../../../Shared/components/button/button';
@@ -19,13 +19,15 @@ import { Button } from '../../../../../Shared/components/button/button';
     DataTable,
     FormsModule,
     forms,
-    Button
+    Button,
+    ReactiveFormsModule
   ],
   templateUrl: './purchase-ticket.html',
   styleUrl: './purchase-ticket.scss',
 })
 export class PurchaseTicket implements OnInit {
 
+  private fb = inject(FormBuilder);
   private invoiceService = inject(InventoryServices);
   private cdr = inject(ChangeDetectorRef);
   private pdfService = inject(DownloadpdfService);
@@ -111,6 +113,11 @@ export class PurchaseTicket implements OnInit {
       label: 'View',
       icon: 'fa fa-eye',
       type: 'view'
+    },
+    {
+      label: 'Edit',
+      icon: 'fa fa-pencil',
+      type: 'edit'
     },
     {
       label: 'Payment',
@@ -260,6 +267,11 @@ export class PurchaseTicket implements OnInit {
 
       this.showInvoice = true;
 
+      return;
+    }
+
+    if (event.action?.type === 'edit') {
+      this.editPurchaseInvoice(invoice);
       return;
     }
 
@@ -2230,6 +2242,198 @@ export class PurchaseTicket implements OnInit {
     this.showPaymentEditForm = false;
     this.selectedPayment = null;
     this.selectedPaymentInvoice = null;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // Update Purchased Invoices / Tickets
+  isUpdating = false;
+  showEditModal = false;
+  showPurchaseInvoiceEditForm: boolean = false;
+  purchaseInvoiceForm = this.fb.group({
+    purchaseInvoiceId: [0, Validators.required],
+    purchasedFrom: ['', [Validators.required, Validators.maxLength(250)]],
+    purchaseReference: [''],
+
+    departureDateTime: [null as string | null],
+    arrivalDateTime: [null as string | null],
+
+    quantity: [1, [Validators.required, Validators.min(0.01)]],
+    purchasePrice: [0, [Validators.required, Validators.min(0)]],
+
+    validFrom: [null as string | null],
+    validUntil: [null as string | null],
+
+    returnDepartureDateTime: [null as string | null],
+    returnArrivalDateTime: [null as string | null]
+  });
+
+  // Open Edit Modal
+  // Open Edit Purchase Invoice Modal
+  editPurchaseInvoice(invoice: any): void {
+
+  console.log('Complete Invoice Object:', invoice);
+  console.log('Invoice Quantity:', invoice.quantity);
+
+  this.purchaseInvoiceForm.patchValue({
+    purchaseInvoiceId: invoice.purchaseInvoiceId,
+    purchasedFrom: invoice.purchasedFrom,
+    purchaseReference: invoice.purchaseReference,
+
+    departureDateTime: this.toDateTimeLocal(invoice.departureDateTime),
+    arrivalDateTime: this.toDateTimeLocal(invoice.arrivalDateTime),
+
+    quantity: invoice.ticketQuantity,
+    purchasePrice: invoice.purchasePrice,
+
+    validFrom: this.toDateTimeLocal(invoice.validFrom),
+    validUntil: this.toDateTimeLocal(invoice.validUntil),
+
+    returnDepartureDateTime: this.toDateTimeLocal(
+      invoice.returnFlightDetails?.returnDepartureDateTime
+      ?? invoice.returnDepartureDateTime
+    ),
+
+    returnArrivalDateTime: this.toDateTimeLocal(
+      invoice.returnFlightDetails?.returnArrivalDateTime
+      ?? invoice.returnArrivalDateTime
+    )
+  });
+
+  console.log('Patched Form Values:', this.purchaseInvoiceForm.getRawValue());
+
+  this.showPurchaseInvoiceEditForm = true;
+}
+
+  // Convert API date into datetime-local format
+  private toDateTimeLocal(value: string | null): string | null {
+    if (!value) return null;
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return null;
+
+    const pad = (n: number) => n.toString().padStart(2, '0');
+
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  // Update Purchase Invoice
+  updatePurchaseInvoice(): void {
+
+    if (this.purchaseInvoiceForm.invalid || this.isUpdating) {
+      this.purchaseInvoiceForm.markAllAsTouched();
+      return;
+    }
+
+    const formValue = this.purchaseInvoiceForm.getRawValue();
+
+    const request: UpdatePurchaseInvoiceRequest = {
+      purchaseInvoiceId: formValue.purchaseInvoiceId!,
+      purchasedFrom: formValue.purchasedFrom!,
+      purchaseReference: formValue.purchaseReference || null,
+
+      departureDateTime: formValue.departureDateTime || null,
+      arrivalDateTime: formValue.arrivalDateTime || null,
+
+      quantity: Number(formValue.quantity),
+      purchasePrice: Number(formValue.purchasePrice),
+
+      validFrom: formValue.validFrom || null,
+      validUntil: formValue.validUntil || null,
+
+      returnDepartureDateTime: formValue.returnDepartureDateTime || null,
+      returnArrivalDateTime: formValue.returnArrivalDateTime || null
+    };
+
+    this.isUpdating = true;
+
+    this.invoiceService.updatePurchaseInvoice(request).subscribe({
+
+      next: (response: any) => {
+
+        if (response?.statusCode === 200 && response?.success) {
+
+          this.notificationService.success(
+            response.message || 'Purchase invoice updated successfully.'
+          );
+
+          this.closeEditModal();
+
+          // Reload using existing search, date filters and pagination.
+          this.loadInvoices();
+
+        } else {
+
+          this.notificationService.error(
+            response?.message || 'Unable to update purchase invoice.'
+          );
+        }
+
+        this.isUpdating = false;
+        this.cdr.detectChanges();
+      },
+
+      error: (error) => {
+
+        console.error('Update Purchase Invoice Error:', error);
+
+        this.notificationService.error(
+          error?.error?.message || 'Something went wrong while updating the invoice.'
+        );
+
+        this.isUpdating = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  closeEditModal(): void {
+    this.showPurchaseInvoiceEditForm = false;
+    this.purchaseInvoiceForm.reset();
+  }
+
+  // Use your existing getPurchasedInvoices() implementation
+  getPurchasedInvoices(): void {
+    // Reload your current invoice search/filter/page here.
   }
 
 
