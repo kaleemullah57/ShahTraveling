@@ -42,76 +42,70 @@
 
         <div class="flight-configuration">
 
-  <!-- FLIGHT TYPE DROPDOWN -->
+          <!-- FLIGHT TYPE DROPDOWN -->
 
-<div class="config-field">
-  <label>
-    Flight Type
-    <span class="required">*</span>
-  </label>
+          <div class="config-field">
+            <label>
+              Flight Type
+              <span class="required">*</span>
+            </label>
 
-  <select
-    [value]="flightJourneyTypeId ?? ''"
-    [disabled]="flightTypesLoading"
-    (change)="onFlightJourneyTypeChange($any($event.target).value)">
+            <select [value]="flightJourneyTypeId ?? ''" [disabled]="flightTypesLoading"
+              (change)="onFlightJourneyTypeChange($any($event.target).value)">
 
-    <option value="">Select Flight Type</option>
+              <option value="">Select Flight Type</option>
 
-    @for (type of flightTypes; track type.value) {
-      <option [value]="type.value">
-        {{ type.label }}
-      </option>
-    }
-  </select>
-</div>
+              @for (type of flightTypes; track type.value) {
+              <option [value]="type.value">
+                {{ type.label }}
+              </option>
+              }
+            </select>
+          </div>
 
-  <!-- OUTBOUND FLIGHT ROUTE TYPE DROPDOWN -->
-  <div class="config-field">
-    <label>
-      Flight Route Type
-      <span class="required">*</span>
-    </label>
+          <!-- OUTBOUND FLIGHT ROUTE TYPE DROPDOWN -->
+          <div class="config-field">
+            <label>
+              Flight Route Type
+              <span class="required">*</span>
+            </label>
 
-    <select
-      [value]="flightRouteTypeId ?? ''"
-      [disabled]="flightRouteTypesLoading"
-      (change)="onFlightRouteTypeChange($any($event.target).value)">
+            <select [value]="flightRouteTypeId ?? ''" [disabled]="flightRouteTypesLoading"
+              (change)="onFlightRouteTypeChange($any($event.target).value)">
 
-      <option value="">Select Flight Route Type</option>
+              <option value="">Select Flight Route Type</option>
 
-      @for (type of flightRouteTypes; track type.value) {
-        <option [value]="type.value">
-          {{ type.label }}
-        </option>
-      }
-    </select>
-  </div>
+              @for (type of flightRouteTypes; track type.value) {
+              <option [value]="type.value">
+                {{ type.label }}
+              </option>
+              }
+            </select>
+          </div>
 
-  <!-- RETURN FLIGHT ROUTE TYPE DROPDOWN -->
-  @if (isReturnJourney) {
-    <div class="config-field">
-      <label>
-        Return Flight Route Type
-        <span class="required">*</span>
-      </label>
+          <!-- RETURN FLIGHT ROUTE TYPE DROPDOWN -->
+          @if (isReturnJourney) {
+          <div class="config-field">
+            <label>
+              Return Flight Route Type
+              <span class="required">*</span>
+            </label>
 
-      <select
-        [value]="returnFlightRouteTypeId ?? ''"
-        [disabled]="flightRouteTypesLoading"
-        (change)="onReturnFlightRouteTypeChange($any($event.target).value)">
+            <select [value]="returnFlightRouteTypeId ?? ''" [disabled]="flightRouteTypesLoading"
+              (change)="onReturnFlightRouteTypeChange($any($event.target).value)">
 
-        <option value="">Select Return Flight Route Type</option>
+              <option value="">Select Return Flight Route Type</option>
 
-        @for (type of flightRouteTypes; track type.value) {
-          <option [value]="type.value">
-            {{ type.label }}
-          </option>
-        }
-      </select>
-    </div>
-  }
+              @for (type of flightRouteTypes; track type.value) {
+              <option [value]="type.value">
+                {{ type.label }}
+              </option>
+              }
+            </select>
+          </div>
+          }
 
-</div>
+        </div>
 
 
         <!-- =================================================
@@ -148,8 +142,8 @@
 
         @if (canShowTicketFields) {
 
-        <app-global-form [embedded]="true" [fields]="visibleTicketFormFields" [buttons]="formButtons" [loading]="loading"
-          title="" (formSubmit)="submitTicketPurchase($event)" (formReset)="closeAddForm()">
+        <app-global-form [embedded]="true" [fields]="visibleTicketFormFields" [buttons]="formButtons"
+          [loading]="loading" title="" (formSubmit)="submitTicketPurchase($event)" (formReset)="closeAddForm()">
 
           <!-- =================================================
                  FLIGHT STOPS
@@ -833,104 +827,104 @@
 
 
 
-<!-- RETURN FLIGHT DETAILS -->
+      <!-- RETURN FLIGHT DETAILS -->
 
-@if (selectedInvoice.returnFlightDetails?.returnAirlineId != null) {
+      @if (selectedInvoice.returnFlightDetails?.returnAirlineId != null) {
 
-  <div class="invoice-section return-flight-section">
+      <div class="invoice-section return-flight-section">
 
-    <div class="section-title">
-      <i class="fa fa-plane"></i>
-      Return Flight Details
-    </div>
+        <div class="section-title">
+          <i class="fa fa-plane"></i>
+          Return Flight Details
+        </div>
 
-    <div class="flight-card return-flight-card">
+        <div class="flight-card return-flight-card">
 
-      <div class="airline-block">
+          <div class="airline-block">
 
-        <strong>
-          {{ selectedInvoice.returnFlightDetails.returnAirline }}
-        </strong>
+            <strong>
+              {{ selectedInvoice.returnFlightDetails.returnAirline }}
+            </strong>
 
-        <small>
-          Return Airline
-        </small>
+            <small>
+              Return Airline
+            </small>
 
-        @if (selectedInvoice.returnFlightDetails.returnFlightRoute) {
-          <span class="return-route-badge">
-            {{ selectedInvoice.returnFlightDetails.returnFlightRoute }}
-          </span>
-        }
+            @if (selectedInvoice.returnFlightDetails.returnFlightRoute) {
+            <span class="return-route-badge">
+              {{ selectedInvoice.returnFlightDetails.returnFlightRoute }}
+            </span>
+            }
 
-      </div>
+          </div>
 
-      <div class="route-block">
+          <div class="route-block">
 
-        <div class="airport">
+            <div class="airport">
 
-          <span class="small-label">
-            Return Departure
-          </span>
+              <span class="small-label">
+                Return Departure
+              </span>
 
-          <strong>
-            {{ selectedInvoice.returnFlightDetails.returnFromAirport || 'N/A' }}
-          </strong>
+              <strong>
+                {{ selectedInvoice.returnFlightDetails.returnFromAirport || 'N/A' }}
+              </strong>
 
-          <small>
-            {{
-              selectedInvoice.returnFlightDetails.returnDepartureDateTime
+              <small>
+                {{
+                selectedInvoice.returnFlightDetails.returnDepartureDateTime
                 ? (selectedInvoice.returnFlightDetails.returnDepartureDateTime | date:'dd MMM yyyy, HH:mm')
                 : 'N/A'
-            }}
-          </small>
+                }}
+              </small>
 
-        </div>
+            </div>
 
-        <div class="route-line">
-          <i class="fa fa-plane"></i>
-        </div>
+            <div class="route-line">
+              <i class="fa fa-plane"></i>
+            </div>
 
-        <div class="airport destination">
+            <div class="airport destination">
 
-          <span class="small-label">
-            Return Arrival
-          </span>
+              <span class="small-label">
+                Return Arrival
+              </span>
 
-          <strong>
-            {{ selectedInvoice.returnFlightDetails.returnToAirport || 'N/A' }}
-          </strong>
+              <strong>
+                {{ selectedInvoice.returnFlightDetails.returnToAirport || 'N/A' }}
+              </strong>
 
-          <small>
-            {{
-              selectedInvoice.returnFlightDetails.returnArrivalDateTime
+              <small>
+                {{
+                selectedInvoice.returnFlightDetails.returnArrivalDateTime
                 ? (selectedInvoice.returnFlightDetails.returnArrivalDateTime | date:'dd MMM yyyy, HH:mm')
                 : 'N/A'
-            }}
-          </small>
+                }}
+              </small>
+
+            </div>
+
+          </div>
 
         </div>
 
-      </div>
+        <!-- RETURN STOPS -->
 
-    </div>
+        @if (selectedInvoice.returnStops?.length > 0) {
 
-    <!-- RETURN STOPS -->
+        <div class="flight-stops return-flight-stops">
 
-    @if (selectedInvoice.returnStops?.length > 0) {
+          <div class="stops-title">
+            <i class="fa fa-map-marker-alt"></i>
+            <span>Return Flight Stops</span>
+          </div>
 
-      <div class="flight-stops return-flight-stops">
+          <div class="stops-list">
 
-        <div class="stops-title">
-          <i class="fa fa-map-marker-alt"></i>
-          <span>Return Flight Stops</span>
-        </div>
-
-        <div class="stops-list">
-
-          @for (
+            @for (
             stop of selectedInvoice.returnStops;
             track stop.stopNumber
-          ) {
+            ) {
 
             <div class="stop-item">
 
@@ -951,9 +945,9 @@
 
                     <strong>
                       {{
-                        stop.arrivalDateTime
-                          ? (stop.arrivalDateTime | date:'dd MMM yyyy, hh:mm a')
-                          : 'N/A'
+                      stop.arrivalDateTime
+                      ? (stop.arrivalDateTime | date:'dd MMM yyyy, hh:mm a')
+                      : 'N/A'
                       }}
                     </strong>
                   </div>
@@ -963,9 +957,9 @@
 
                     <strong>
                       {{
-                        stop.departureDateTime
-                          ? (stop.departureDateTime | date:'dd MMM yyyy, hh:mm a')
-                          : 'N/A'
+                      stop.departureDateTime
+                      ? (stop.departureDateTime | date:'dd MMM yyyy, hh:mm a')
+                      : 'N/A'
                       }}
                     </strong>
                   </div>
@@ -976,17 +970,17 @@
 
             </div>
 
-          }
+            }
+
+          </div>
 
         </div>
 
+        }
+
       </div>
 
-    }
-
-  </div>
-
-}
+      }
 
 
 
@@ -1419,10 +1413,8 @@
 
 
 <!-- Update Purchased Invoices  -->
- 
-<!-- =====================================================
-     UPDATE PURCHASE INVOICE MODAL
-====================================================== -->
+
+
 
 @if (showPurchaseInvoiceEditForm) {
 
@@ -1433,18 +1425,22 @@
       <!-- HEADER -->
       <div class="ticket-form-header">
 
-        <div>
-          <h2>Edit Purchase Invoice</h2>
-          <p>Update ticket purchase and flight information</p>
+        <div class="header-title">
+          <div class="header-icon">
+            <i class="fa fa-plane"></i>
+          </div>
+
+          <div>
+            <h2>Edit Purchase Invoice</h2>
+            <p>Manage your purchased flight tickets</p>
+          </div>
         </div>
 
         <button
           type="button"
           class="ticket-close-btn"
           (click)="closeEditModal()">
-
           <i class="fa fa-times"></i>
-
         </button>
 
       </div>
@@ -1458,134 +1454,255 @@
           type="hidden"
           formControlName="purchaseInvoiceId">
 
-        <div class="row">
+        <div class="modal-body-content">
 
-          <div class="col-md-6 mb-3">
-            <label>Purchased From</label>
+          <!-- PURCHASE INFORMATION -->
+          <section class="journey-card purchase-card">
 
-            <input
-              type="text"
-              class="form-control"
-              formControlName="purchasedFrom">
+            <div class="card-heading">
+              <div class="card-heading-icon">
+                <i class="fa fa-shopping-bag"></i>
+              </div>
 
-            @if (
-              purchaseInvoiceForm.controls.purchasedFrom.touched &&
-              purchaseInvoiceForm.controls.purchasedFrom.invalid
-            ) {
-              <small class="text-danger">
-                Purchased From is required.
-              </small>
-            }
-          </div>
+              <div>
+                <h3>Purchase Details</h3>
+                <p>Supplier and invoice information</p>
+              </div>
+            </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Purchase Reference</label>
+            <div class="compact-grid">
 
-            <input
-              type="text"
-              class="form-control"
-              formControlName="purchaseReference">
-          </div>
+              <div class="field-group">
+                <label>Purchased From</label>
 
-          <div class="col-md-6 mb-3">
-            <label>Quantity</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="purchasedFrom"
+                  placeholder="Supplier name">
 
-            <input
-              type="number"
-              class="form-control"
-              formControlName="quantity"
-              min="0.01"
-              step="0.01">
-          </div>
+                @if (
+                  purchaseInvoiceForm.controls.purchasedFrom.touched &&
+                  purchaseInvoiceForm.controls.purchasedFrom.invalid
+                ) {
+                  <small class="text-danger">
+                    Purchased From is required.
+                  </small>
+                }
+              </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Purchase Price</label>
+              <div class="field-group">
+                <label>Purchase Reference</label>
 
-            <input
-              type="number"
-              class="form-control"
-              formControlName="purchasePrice"
-              min="0"
-              step="0.01">
-          </div>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="purchaseReference"
+                  placeholder="Purchase reference">
+              </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Departure Date & Time</label>
+              <div class="field-group">
+                <label>Quantity</label>
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="departureDateTime">
-          </div>
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="quantity"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="Quantity">
+              </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Arrival Date & Time</label>
+              <div class="field-group">
+                <label>Purchase Price</label>
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="arrivalDateTime">
-          </div>
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="purchasePrice"
+                  min="0"
+                  step="0.01"
+                  placeholder="Purchase price">
+              </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Valid From</label>
+            </div>
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="validFrom">
-          </div>
+          </section>
 
-          <div class="col-md-6 mb-3">
-            <label>Valid Until</label>
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="validUntil">
-          </div>
+          <!-- OUTBOUND FLIGHT -->
+          <section class="journey-card flight-card">
 
-          <div class="col-md-6 mb-3">
-            <label>Return Departure</label>
+            <div class="card-heading">
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="returnDepartureDateTime">
-          </div>
+              <div class="card-heading-icon flight-icon">
+                <i class="fa fa-plane"></i>
+              </div>
 
-          <div class="col-md-6 mb-3">
-            <label>Return Arrival</label>
+              <div>
+                <h3>Outbound Flight</h3>
+                <p>Departure and arrival details</p>
+              </div>
 
-            <input
-              type="datetime-local"
-              class="form-control"
-              formControlName="returnArrivalDateTime">
-          </div>
+              <span class="journey-badge">Departure</span>
+
+            </div>
+
+            <div class="flight-route-line">
+              <span></span>
+              <i class="fa fa-plane"></i>
+              <span></span>
+            </div>
+
+            <div class="compact-grid">
+
+              <div class="field-group">
+                <label>
+                  <i class="fa fa-plane me-1"></i>
+                  Departure Date & Time
+                </label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="departureDateTime">
+              </div>
+
+              <div class="field-group">
+                <label>
+                  <i class="fa fa-plane fa-rotate-90 me-1"></i>
+                  Arrival Date & Time
+                </label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="arrivalDateTime">
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- RETURN FLIGHT -->
+          <section class="journey-card flight-card return-card">
+
+            <div class="card-heading">
+
+              <div class="card-heading-icon return-icon">
+                <i class="fa fa-refresh"></i>
+              </div>
+
+              <div>
+                <h3>Return Flight</h3>
+                <p>Return departure and arrival details</p>
+              </div>
+
+              <span class="journey-badge return-badge">Return</span>
+
+            </div>
+
+            <div class="flight-route-line return-route-line">
+              <span></span>
+              <i class="fa fa-plane fa-flip-horizontal"></i>
+              <span></span>
+            </div>
+
+            <div class="compact-grid">
+
+              <div class="field-group">
+                <label>Return Departure</label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="returnDepartureDateTime">
+              </div>
+
+              <div class="field-group">
+                <label>Return Arrival</label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="returnArrivalDateTime">
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <!-- TICKET VALIDITY -->
+          <section class="validity-card">
+
+            <div class="validity-heading">
+              <div class="validity-icon">
+                <i class="fa fa-calendar-check-o"></i>
+              </div>
+
+              <div>
+                <h3>Ticket Validity</h3>
+                <p>Valid ticket period</p>
+              </div>
+            </div>
+
+            <div class="compact-grid">
+
+              <div class="field-group">
+                <label>Valid From</label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="validFrom">
+              </div>
+
+              <div class="field-group">
+                <label>Valid Until</label>
+
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  formControlName="validUntil">
+              </div>
+
+            </div>
+
+          </section>
 
         </div>
 
-        <!-- FOOTER ACTIONS -->
-        <div class="d-flex justify-content-end gap-2">
+
+        <!-- FOOTER -->
+        <div class="form-footer">
 
           <button
             type="button"
-            class="btn btn-secondary"
+            class="btn-cancel"
             (click)="closeEditModal()">
+
+            <i class="fa fa-times me-1"></i>
             Cancel
+
           </button>
 
           <button
             type="submit"
-            class="btn btn-success"
+            class="btn-update"
             [disabled]="isUpdating || purchaseInvoiceForm.invalid">
 
             @if (isUpdating) {
+
               <span class="spinner-border spinner-border-sm me-1"></span>
               Updating...
+
             } @else {
+
               <i class="fa fa-save me-1"></i>
               Update Invoice
+
             }
 
           </button>
@@ -1599,3 +1716,4 @@
   </div>
 
 }
+

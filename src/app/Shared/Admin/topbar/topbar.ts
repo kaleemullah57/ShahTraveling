@@ -38,16 +38,9 @@ export class Topbar implements OnInit, OnDestroy {
   userType = '';
 
 ngOnInit(): void {
-
-  console.log('Topbar initialized');
-
-  console.log('Login status:', this.authService.isLoggedIn());
-
   this.authService.userName$
     .pipe(takeUntil(this.destroy$))
     .subscribe((name: string) => {
-
-      console.log('Topbar username received:', name);
 
       this.userName = name || 'Admin';
 
@@ -91,6 +84,11 @@ ngOnInit(): void {
 
     this.router.navigate(['/']);
 
+  }
+
+
+  toggleNavbar(): void {
+    this.menuToggle.emit();
   }
 
 }

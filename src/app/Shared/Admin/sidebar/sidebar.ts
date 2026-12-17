@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ChangeDetectorRef, Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../Core/Services/auth.service/auth.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-sidebar',
@@ -9,31 +11,37 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
-export class Sidebar {
-  // =========================================
-  // SIDEBAR OPEN / CLOSE
-  // =========================================
+export class Sidebar  implements OnInit{
+ private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private destroy$ = new Subject<void>();
+  private readonly cdr = inject(ChangeDetectorRef);
+  @Output() menuToggle = new EventEmitter<void>();
+
 
   @Input()
   isOpen: boolean = true;
 
-
-  // =========================================
-  // SEND CLOSE EVENT TO DASHBOARD
-  // =========================================
-
   @Output()
   closeMenu = new EventEmitter<void>();
 
+    userName = '';
+  userType = '';
 
-  // =========================================
-  // MOBILE CLOSE
-  // =========================================
+  ngOnInit(): void {
+    this.authService.userName$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((name: string) => {
+  
+        this.userName = name || 'Admin';
+  
+        this.cdr.detectChanges();
+  
+      });
+    }
 
   closeSidebar(): void {
-
     this.closeMenu.emit();
-
   }
 
 
@@ -51,4 +59,13 @@ export class Sidebar {
     }
 
   }
+
+
+
+
+
+
+toggleSidebar(): void {
+  this.isOpen = !this.isOpen;
+}
 }

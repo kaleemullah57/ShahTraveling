@@ -1,37 +1,66 @@
 <aside class="admin-sidebar" [class.collapsed]="!isOpen">
 
+  <!-- SIDEBAR HEADER -->
+<!-- SIDEBAR TOP -->
+<div class="sidebar-top">
 
-  <!-- =========================================
-       SIDEBAR TOP
-  ========================================== -->
+  <!-- BRAND + COLLAPSE BUTTON -->
+  <div class="sidebar-header">
 
-  <div class="sidebar-top">
+    <div class="sidebar-brand" *ngIf="isOpen">
+      <div class="brand-icon">
+        <i class="fa-solid fa-plane-departure"></i>
+      </div>
 
-    <div class="sidebar-section-title">
-      <i class="bi bi-grid-fill"></i>
-      MAIN MENU
+      <div class="brand-text">
+        <h3>SHAH TRAVELING</h3>
+        <h4>{{ userName }}</h4>
+      </div>
     </div>
 
+    <button
+      type="button"
+      class="sidebar-toggle"
+      (click)="toggleSidebar()"
+      aria-label="Toggle Sidebar">
 
-    <!-- Mobile Close -->
-    <button class="mobile-close" type="button" (click)="closeSidebar()" aria-label="Close Sidebar">
-
-      <i class="fa-solid fa-xmark"></i>
+      <i
+        class="fa-solid"
+        [ngClass]="isOpen ? 'fa-angles-left' : 'fa-angles-right'">
+      </i>
 
     </button>
 
   </div>
 
+  <!-- MAIN MENU BELOW HEADER -->
+  <div class="sidebar-section-title" *ngIf="isOpen">
 
-  <!-- =========================================
-       MENU
-  ========================================== -->
+    <span class="section-icon">
+      <i class="bi bi-grid-fill"></i>
+    </span>
 
+    <span class="section-heading">MAIN MENU</span>
+
+  </div>
+
+  <!-- MOBILE CLOSE -->
+  <button
+    class="mobile-close"
+    type="button"
+    (click)="closeSidebar()"
+    aria-label="Close Sidebar">
+
+    <i class="fa-solid fa-xmark"></i>
+
+  </button>
+
+</div>
+
+  <!-- SIDEBAR MENU -->
   <nav class="sidebar-menu">
 
-
-    <!-- Dashboard -->
-
+    <!-- DASHBOARD -->
     <a routerLink="/AdminDashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
       class="menu-item" (click)="onMenuClick()">
 
@@ -39,178 +68,73 @@
         <i class="fa-solid fa-gauge-high"></i>
       </span>
 
-      <span class="menu-text">
-        Dashboard
-      </span>
-
+      <span class="menu-text">Dashboard</span>
     </a>
 
-
-
-
-    <!-- =====================================
-         TRAVEL MANAGEMENT
-    ====================================== -->
-
+    <!-- TRAVEL MANAGEMENT -->
     <div class="menu-section">
-      <span class="menu-text">TRAVEL MANAGEMENT</span>
+      <span class="menu-section-line"></span>
+      <span class="menu-section-text">TRAVEL MANAGEMENT</span>
     </div>
 
-
-    <!-- Destinations -->
-
     <a routerLink="/AdminDashboard/Destinations" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-      <span class="menu-icon">
-        <i class="bi bi-geo-alt"></i>
-      </span>
-
-      <span class="menu-text">
-        Destinations
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-earth-americas"></i></span>
+      <span class="menu-text">Destinations</span>
     </a>
-
-
-    <!-- Branch Services -->
 
     <a routerLink="/AdminDashboard/BranchService" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-
-      <span class="menu-icon">
-         <i class="bi bi-building-gear"></i>
-      </span>
-
-      <span class="menu-text">
-        BranchServices
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-concierge-bell"></i></span>
+      <span class="menu-text">Branch Services</span>
     </a>
-
-
 
     <a routerLink="/AdminDashboard/Inventory" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-box-seam"></i>
-      </span>
-
-      <span class="menu-text">
-        Inventory
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+      <span class="menu-text">Inventory</span>
     </a>
-
 
     <a routerLink="/AdminDashboard/AvailableTickets" routerLinkActive="active" class="menu-item"
       (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-ticket-perforated"></i>
-      </span>
-
-      <span class="menu-text">
-        Available Tickets
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-ticket"></i></span>
+      <span class="menu-text">Available Tickets</span>
     </a>
-
-
-
 
     <a routerLink="/AdminDashboard/PendingHoldConfirmBookingsComponent" routerLinkActive="active" class="menu-item"
       (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-ticket-detailed"></i>
-      </span>
-
-      <span class="menu-text">
-        Ticket Status Info
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-circle-check"></i></span>
+      <span class="menu-text">Ticket Status Info</span>
     </a>
-
-
-
 
     <a routerLink="/AdminDashboard/CustomerLedgerComponent" routerLinkActive="active" class="menu-item"
       (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-journal-text"></i>
-      </span>
-
-      <span class="menu-text">
-        Customers Booking Ledger
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+      <span class="menu-text">Customers Booking Ledger</span>
     </a>
 
-
-
-
-    <!-- // Full Ledger -->
     <a routerLink="/AdminDashboard/LedgerDetails" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-      <span class="menu-icon">
-        <i class="bi bi-journal-text"></i>
-      </span>
-
-      <span class="menu-text">
-        Ledger Details
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-book-open"></i></span>
+      <span class="menu-text">Ledger Details</span>
     </a>
-
-
-    <!-- Reviews -->
 
     <a routerLink="/admin/reviews" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-star"></i>
-      </span>
-
-      <span class="menu-text">
-        Reviews
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-star"></i></span>
+      <span class="menu-text">Reviews</span>
     </a>
 
-
-    <!-- =====================================
-         SYSTEM
-    ====================================== -->
-
-    <div class="menu-section">
-      <i class="bi bi-gear"></i>
-      SYSTEM
+    <!-- SYSTEM -->
+    <div class="menu-section system-section">
+      <span class="menu-section-line"></span>
+      <span class="menu-section-text">SYSTEM</span>
     </div>
 
-
-    <!-- Settings -->
-
     <a routerLink="/admin/settings" routerLinkActive="active" class="menu-item" (click)="onMenuClick()">
-
-      <span class="menu-icon">
-        <i class="bi bi-gear-fill"></i>
-      </span>
-
-      <span class="menu-text">
-        Settings
-      </span>
-
+      <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
+      <span class="menu-text">Settings</span>
     </a>
 
   </nav>
 
-
-  <!-- =========================================
-       SIDEBAR BOTTOM
-  ========================================== -->
-
+  <!-- SIDEBAR BOTTOM -->
   <div class="sidebar-bottom">
-
-
-    <!-- Support -->
 
     <div class="support-card">
 
@@ -219,31 +143,11 @@
       </div>
 
       <div class="support-content">
-
-        <strong>
-          Need Help?
-        </strong>
-
-        <span>
-          Contact support
-        </span>
-
+        <strong>Need Help?</strong>
+        <span>Contact support</span>
       </div>
 
       <i class="fa-solid fa-chevron-right support-arrow"></i>
-
-    </div>
-
-
-    <!-- Desktop Collapse -->
-
-    <div class="collapse-container">
-
-      <span class="collapse-line"></span>
-
-      <span>
-        Sidebar
-      </span>
 
     </div>
 

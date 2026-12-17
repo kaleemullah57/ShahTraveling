@@ -3,8 +3,11 @@ import { CommonModule } from '@angular/common';
 import {
   Component,
   inject,
+  Input,
+  OnChanges,
   OnDestroy,
-  OnInit
+  OnInit,
+  SimpleChanges
 } from '@angular/core';
 
 import {
@@ -26,7 +29,7 @@ import {
   AuthService
 } from '../../../Core/Services/auth.service/auth.service';
 
-
+import { EventEmitter, Output } from '@angular/core';
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -41,19 +44,17 @@ import {
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
-export class Header
-  implements OnInit, OnDestroy {
+export class Header  implements OnInit, OnDestroy, OnChanges {
+@Input() dashboardMode = false;
+
+@Output() menuClosed = new EventEmitter<void>();
+
+  private readonly authService =    inject(AuthService);
+
+  private readonly router =    inject(Router);
 
 
-  private readonly authService =
-    inject(AuthService);
-
-  private readonly router =
-    inject(Router);
-
-
-  private readonly destroy$ =
-    new Subject<void>();
+  private readonly destroy$ =    new Subject<void>();
 
 
   // ==========================================
@@ -97,6 +98,13 @@ export class Header
   }
 
 
+  @Input() navbarOpen = false;
+
+ngOnChanges(changes: SimpleChanges): void {
+  if (changes['navbarOpen']) {
+    this.mobileMenuOpen = this.navbarOpen;
+  }
+}
   // ==========================================
   // UPDATE USER
   // ==========================================
@@ -137,11 +145,10 @@ export class Header
   }
 
 
-  closeMobileMenu(): void {
-
-    this.mobileMenuOpen = false;
-
-  }
+ closeMobileMenu(): void {
+  this.mobileMenuOpen = false;
+  this.menuClosed.emit();
+}
 
 
   // ==========================================
